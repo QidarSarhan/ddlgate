@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DDLGate | فحص مخاطر الأقفال في ترحيلات Laravel وPostgreSQL</title>
+<meta name="description" content="يفحص DDLGate ملفات الترحيل بحثًا عن أوامر قد تعطل الكتابة أو تفرض أقفالًا قوية، ويقترح بدائل أكثر أمانًا.">
+<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/ddlgate/">
+<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/ddlgate/">
+<link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/ddlgate/ar/">
+<link rel="canonical" href="https://qidarsarhan.github.io/ddlgate/ar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DDLGate | فحص مخاطر الأقفال في ترحيلات Laravel وPostgreSQL">
+<meta property="og:description" content="يفحص DDLGate ملفات الترحيل بحثًا عن أوامر قد تعطل الكتابة أو تفرض أقفالًا قوية، ويقترح بدائل أكثر أمانًا.">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://qidarsarhan.github.io/ddlgate/ar/">
+<meta property="og:image" content="https://qidarsarhan.github.io/ddlgate/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="DDLGate | Laravel + PostgreSQL">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2076%2084%22%20role%3D%22img%22%20aria-labelledby%3D%22title%22%3E%3Ctitle%20id%3D%22title%22%3EDDLGate%3C%2Ftitle%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd27a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f5a524%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M38%203%2069%2015v26c0%2021-13%2034-31%2040C20%2075%207%2062%207%2041V15Z%22%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cg%20stroke%3D%22%23f5a524%22%20stroke-width%3D%222%22%20opacity%3D%22.75%22%3E%3Cpath%20d%3D%22M38%203%2069%2015M38%203%207%2015M7%2015v26M69%2015v26M7%2041c0%2021%2013%2034%2031%2040M69%2041C69%2062%2056%2075%2038%2081%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffd27a%22%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%223%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%2269%22%20cy%3D%2215%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2215%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2241%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%2269%22%20cy%3D%2241%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2281%22%20r%3D%223.4%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M38%2028a9%209%200%200%201%209%209v4H29v-4a9%209%200%200%201%209-9Zm0%204.5a4.5%204.5%200%200%200-4.5%204.5v4h9v-4A4.5%204.5%200%200%200%2038%2032.5Z%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%2241%22%20width%3D%2224%22%20height%3D%2219%22%20rx%3D%224%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2249%22%20r%3D%223%22%20fill%3D%22%23080c18%22%2F%3E%3Crect%20x%3D%2236.6%22%20y%3D%2249%22%20width%3D%222.8%22%20height%3D%226.5%22%20rx%3D%221.4%22%20fill%3D%22%23080c18%22%2F%3E%3C%2Fsvg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"DDLGate","description":"يفحص DDLGate ملفات الترحيل بحثًا عن أوامر قد تعطل الكتابة أو تفرض أقفالًا قوية، ويقترح بدائل أكثر أمانًا.","programmingLanguage":"Python","inLanguage":"ar","url":"https://qidarsarhan.github.io/ddlgate/ar/","codeRepository":"https://github.com/\u003cowner>/ddlgate"}</script>
+<style>
+:root{--ink:#080c18;--ink2:#0f1526;--panel:#131a30;--line:#2a3560;--edge:#4a5688;--text:#e8ecf8;--mute:#9aa6c6;--amber:#f5a524;--amber2:#ffd27a;--red:#ff5d6c;--green:#2bd576;--r:18px}
+*{box-sizing:border-box}:focus-visible{outline:3px solid var(--amber2);outline-offset:3px;border-radius:6px}@supports not (background-clip:text){h1 em{color:var(--amber2)}}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.65 "Segoe UI", Tahoma, Arial, system-ui, sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--amber2);text-decoration:none}a:hover{text-decoration:underline}
+.mesh{position:fixed;inset:0;overflow:hidden;z-index:-1;background:radial-gradient(1200px 600px at 22% -10%,rgba(245,165,36,.18),transparent 60%),radial-gradient(900px 500px at 95% 20%,rgba(43,213,118,.07),transparent 60%),var(--ink)}
+.mesh svg{position:absolute;inset:0;inline-size:100%;block-size:100%;opacity:.5}
+.wrap{max-inline-size:1120px;margin:0 auto;padding-inline:24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding-block:22px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.2px;color:var(--text)}
+.brand small{font-weight:500;color:var(--mute);margin-inline-start:6px}
+nav .links{display:flex;gap:26px;align-items:center;font-size:15px}
+nav .links a{color:var(--mute)}nav .links a:hover{color:var(--text);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-weight:650;border:1px solid var(--edge);color:var(--text);background:var(--panel);transition:.2s}
+.btn:hover{transform:translateY(-2px);text-decoration:none;border-color:#35406a}
+.btn.primary{background:linear-gradient(135deg,var(--amber),#ff8a3d);color:#1a1100;border:0;box-shadow:0 10px 30px -10px rgba(245,165,36,.7)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;padding-block:56px 72px}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:13px;letter-spacing:normal;text-transform:uppercase;color:var(--amber2);border:1px solid rgba(245,165,36,.35);padding:6px 14px;border-radius:99px;background:rgba(245,165,36,.07)}
+.beat{animation:beat 3s ease-in-out infinite}@keyframes beat{50%{opacity:.3}}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 rgba(245,165,36,.6);animation:pulse 2.4s infinite}
+h1{font-size:clamp(38px,5.4vw,64px);line-height:1.25;margin-block:22px 18px;letter-spacing:normal}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--amber2),var(--amber) 45%,#ff7a45);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--mute);max-inline-size:34em}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-block:30px 26px}
+.stats{display:flex;gap:34px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.stats b{font-variant-numeric:tabular-nums;display:block;font-size:30px;color:var(--text);letter-spacing:normal}
+.term{background:linear-gradient(180deg,#0e1427,#0a0f20);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(245,165,36,.06) inset;overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-block-end:1px solid var(--line);background:#0c1226;font:13px ui-monospace,Consolas,monospace;color:var(--mute)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#2a3358;display:inline-block}
+.term pre{margin:0;padding:20px 22px 24px;font:13.5px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-block-size:330px}
+.ln{display:block;opacity:0;transform:translateY(6px);animation:in .5s forwards}
+.cmd{color:var(--mute)}.cmd b{color:var(--amber2);font-weight:600}
+.err{color:var(--red);font-weight:700}.path{color:#b8c3e6}.fix{color:var(--amber2)}.ok{color:var(--green);font-weight:700}
+.catch{display:block;margin-block:6px;padding:8px 12px;border-inline-start:3px solid var(--red);background:rgba(255,93,108,.08);border-radius:6px}
+.l1{animation-delay:.4s}.l2{animation-delay:1.3s}.l3{animation-delay:2.1s}.l4{animation-delay:3s}.l5{animation-delay:3.9s}.l6{animation-delay:5s}.l7{animation-delay:5.8s}
+@keyframes in{to{opacity:1;transform:none}}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(245,165,36,0)}100%{box-shadow:0 0 0 0 rgba(245,165,36,0)}}
+section{padding-block:72px;border-block-start:1px solid var(--line)}
+h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:normal;margin-block:0 12px}
+.sub{color:var(--mute);max-inline-size:40em;margin-block:0 34px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(245,165,36,.45)}
+.card .n{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(245,165,36,.12);color:var(--amber2);font-weight:800;margin-block-end:16px}
+.card h3{margin-block:0 8px;font-size:19px}.card p{margin:0;color:var(--mute);font-size:15px}
+.agents{display:flex;flex-wrap:wrap;gap:12px}
+.chip{padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:var(--panel);font-weight:600;color:var(--text)}
+.limits{background:linear-gradient(135deg,rgba(255,93,108,.07),rgba(245,165,36,.05));border:1px solid rgba(255,93,108,.25);border-radius:var(--r);padding:28px}
+.limits li{margin-block:8px;color:var(--mute)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-block-end:12px}.tabs button{background:var(--panel);color:var(--mute);border:1px solid var(--edge);border-radius:10px;padding:9px 16px;font:600 14px system-ui;cursor:pointer}.tabs button[aria-selected=true]{color:#1a1100;background:var(--amber);border-color:var(--amber)}
+.pane pre{margin:0;background:#0a0f20;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font:14px/1.7 ui-monospace,Consolas,monospace;color:var(--amber2);overflow:auto}
+footer{padding-block:44px 60px;border-block-start:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:1fr}nav{flex-wrap:wrap;gap:10px}nav .links{gap:14px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.ln{opacity:1;transform:none}}
+.mesh svg{transform:scaleX(-1)}
+.term pre,.pane pre{text-align:start}
+.catch.warning{border-inline-start-color:var(--amber);background:rgba(245,165,36,.08)}
+.warning .err{color:var(--amber2)}
+.evidence-labels{unicode-bidi:isolate}
+.limits ul{padding-inline-start:1.4em}
+.skip-link{position:fixed;inset-block-start:8px;inset-inline-start:10px;z-index:100;background:var(--ink);color:var(--text);padding:8px 12px}.skip-link:not(:focus){clip-path:inset(50%)}
+</style>
+<style data-ctl>.btn,.tabs button{border-color:#a9b4d4}.btn:hover{border-color:#acb7d7}</style><style>nav a{display:inline-flex;align-items:center;min-block-size:24px}
+button:focus-visible,button[aria-selected=true]:focus-visible,a[aria-current]:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #000}</style>
+<style data-community-style>
+:root {
+      --c1: #38bdf8; /* لون التمييز الأساسي (Sky 400 - تباين ~11:1 على #0b0f17) */
+      --c2: #34d399; /* لون التمييز الثانوي (Emerald 400 - تباين ~11.2:1 على #0b0f17) */
+      --bg: #0b0f17; /* الخلفية الداكنة المطلوبة */
+      --surface: #121824; /* مساحة البطاقات المرتفعة */
+      --surface-hover: #192233; /* خلفية البطاقة عند التحويم */
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(56, 189, 248, 0.35);
+      --text-primary: #f8fafc; /* سطوع 0.95 - تباين > 18:1 على #0b0f17 */
+      --text-secondary: #e2e8f0; /* تباين > 14:1 على #0b0f17 */
+      --text-muted: #94a3b8; /* تباين > 6.5:1 على #0b0f17 و > 5.5:1 على البطاقة */
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --warning-border: rgba(245, 158, 11, 0.3);
+      --warning-text: #fcd34d; /* تباين > 13:1 على #0b0f17 وخلفية التحذير */
+      --focus-ring: #34d399;
+      --radius-lg: 1rem;
+      --radius-md: 0.625rem;
+      --radius-sm: 0.375rem;
+    }
+
+    /* ------------------------------------------------------------
+       Community Section (Logical CSS Properties for LTR & RTL)
+       ------------------------------------------------------------ */
+    #community {
+      inline-size: 100%;
+      max-inline-size: 1100px;
+      margin-inline: auto;
+      padding-block: 2rem;
+    }
+
+    .community-header {
+      text-align: center;
+      margin-block-end: 2.75rem;
+      max-inline-size: 680px;
+      margin-inline: auto;
+    }
+
+    .community-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-block: 0.25rem;
+      padding-inline: 0.75rem;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--c1);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-block-end: 0.875rem;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .community-title {
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-block-end: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .community-subtitle {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* بطاقتان جنباً إلى جنب، مكدستان عمودياً على الشاشات الصغيرة (< 768px) */
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .community-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+    }
+
+    .community-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-head {
+      margin-block-end: 1.5rem;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      margin-block-end: 0.75rem;
+    }
+
+    .card-icon {
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-icon.contribute {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--c1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .card-icon.support {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--c2);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+
+    .card-icon svg {
+      inline-size: 1.375rem;
+      block-size: 1.375rem;
+    }
+
+    .card-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-summary {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* قائمة الروابط */
+    .community-links {
+      list-style: none; padding: 0; margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    /* هدف اللمس التفاعلي: حجم لا يقل عن 44px */
+    .community-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-block-size: 44px;
+      min-inline-size: 44px;
+      padding-block: 0.625rem;
+      padding-inline: 0.875rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .community-link-btn:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    /* حلقات التركيز المرئية */
+    .community-link-btn:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+    }
+
+    .link-inner-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .link-symbol {
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      flex-shrink: 0;
+      color: var(--c1);
+    }
+
+    .community-card:nth-child(2) .link-symbol {
+      color: var(--c2);
+    }
+
+    .link-text {
+      color: inherit;
+    }
+
+    .link-badge {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-inline-start: auto;
+      padding-inline: 0.5rem;
+      padding-block: 0.125rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .link-chevron {
+      inline-size: 1rem;
+      block-size: 1rem;
+      flex-shrink: 0;
+      opacity: 0.6;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      transform: scaleX(-1);
+    }
+
+    .community-link-btn:hover .link-chevron {
+      opacity: 1;
+      transform: translate(-2px, -2px) scaleX(-1);
+    }
+
+    /* صندوق تنبيه أمان العملات المشفرة */
+    .crypto-notice {
+      margin-block-start: 1.25rem;
+      padding-block: 0.75rem;
+      padding-inline: 0.875rem;
+      border-radius: var(--radius-md);
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      color: var(--warning-text);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+    }
+
+    .crypto-notice svg {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      flex-shrink: 0;
+      margin-block-start: 0.125rem;
+    }
+
+    .crypto-notice strong {
+      font-weight: 700;
+    }
+
+    /* ------------------------------------------------------------
+       إخفاء الروابط الفارغة عبر السمة data-empty
+       توثيق: إضافة 'data-empty' أو 'data-empty="true"'
+       إلى عنصر <a> أو <li> الأب يؤدي إلى إخفاء الرابط تلقائياً
+       في حال لم تكن القيمة محددة أو كانت فارغة.
+       ------------------------------------------------------------ */
+    [data-empty],
+    [data-empty="true"],
+    li:has(> [data-empty]),
+    li:has(> [data-empty="true"]) {
+      display: none !important;
+    }
+
+    /* ------------------------------------------------------------
+       إمكانية الوصول: تقليل الحركة للمستخدمين (prefers-reduced-motion)
+       ------------------------------------------------------------ */
+    @media (prefers-reduced-motion: reduce) {
+      }
+</style>
+<style data-mk-footer-style>
+footer.mk-footer{display:block;inline-size:min(72rem,calc(100% - 3rem));margin:3rem auto 0;padding:2.5rem 0 1.5rem;border:0;border-block-start:1px solid color-mix(in srgb,currentColor 20%,transparent);font-size:.9rem;line-height:1.55;text-align:start}
+.mk-footer .mk-f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:2rem 2.5rem}
+.mk-footer .mk-f-h{margin:0 0 .6rem;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.65}
+.mk-footer:lang(ar) .mk-f-h,.mk-footer[dir=rtl] .mk-f-h{letter-spacing:0;text-transform:none;font-size:.85rem}
+.mk-footer nav{display:block;padding:0;margin:0;border:0;block-size:auto;min-block-size:0;position:static}
+.mk-footer ul{list-style:none;margin:0;padding:0}
+.mk-footer li{margin:0}
+.mk-footer a{color:inherit;opacity:.82;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);display:inline-block;padding:.2rem 0}
+.mk-footer a:hover{opacity:1}
+.mk-footer a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px;opacity:1}
+.mk-footer .mk-f-name{display:block;font-size:1.05rem;font-weight:700;margin-bottom:.4rem}
+.mk-footer .mk-f-muted{opacity:.7;margin:0}
+.mk-footer .mk-f-note{margin:1.5rem 0 0;opacity:.7}
+.mk-footer .mk-f-bar{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;margin-block-start:2rem;padding-block-start:1rem;border-block-start:1px solid color-mix(in srgb,currentColor 12%,transparent);opacity:.75;font-size:.82rem}
+</style>
+<style data-play-style>
+
+#play [data-play-open]{min-block-size:44px}
+.play-dialog:not([open]){display:none}
+.play-note{margin-block:.5rem 0;color:var(--muted,var(--mute,currentColor))}
+.play-dialog{box-sizing:border-box;inline-size:min(96vw,1100px);block-size:86vh;margin:auto;padding:0;border:1px solid var(--border,var(--line,var(--rule,currentColor)));border-radius:var(--control,var(--control-radius,var(--radius,6px)));background:var(--paper,var(--panel,Canvas));color:inherit;overflow:auto}
+.play-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.play-dialog::backdrop{background:rgb(0 0 0 / 65%)}
+.play-dialog-bar{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.75rem;padding:.5rem .75rem}
+.play-dialog-bar a{font-size:.875rem}
+.play-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:.75rem}
+.play-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-inline-end:auto}
+.play-tabs button{min-block-size:44px;padding-inline:.85rem;border:1px solid currentColor;border-radius:var(--control,var(--control-radius,var(--radius,6px)));background:transparent;color:inherit;font:inherit;cursor:pointer}
+.play-tabs button[aria-pressed=true]{background:var(--play-accent,currentColor);color:var(--play-on,Canvas);border-color:transparent}
+.play-close{min-block-size:44px;min-inline-size:44px;padding-inline:.85rem;border:1px solid currentColor;border-radius:var(--control,var(--control-radius,var(--radius,6px)));background:transparent;color:inherit;font:inherit;cursor:pointer}
+.play-dialog iframe{display:block;inline-size:100%;block-size:100%;border:0}
+#play [data-play-open]:focus-visible,.play-dialog :focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px rgba(0,0,0,.7)}
+.play-dialog iframe:focus-visible{outline-offset:-3px}
+[hidden]{display:none!important}
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/ddlgate/og.png">
+<style data-mk>/* OmniMesh motion kit: scroll reveal, 3D tilt, hero intro, scene canvas. No dependencies. */
+.mk-progress{position:fixed;inset-block-start:0;inset-inline-start:0;inline-size:100%;block-size:3px;z-index:60;pointer-events:none;background:var(--mk-c1,#f5a524);transform-origin:0 50%;transform:scaleX(var(--mk-p,0))}
+html[dir=rtl] .mk-progress{transform-origin:100% 50%}
+.mk-scene{position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:-1;pointer-events:none;display:block}
+.mk-scene-fallback{display:block;inline-size:100%;block-size:100%;background:radial-gradient(ellipse at 70% 50%,var(--mk-glow),transparent 55%)}
+.mk-hero{position:relative;isolation:isolate}
+.mk-rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity .4s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1);transition-delay:var(--mk-d,0s);will-change:opacity,transform}
+.mk-rv.mk-in{opacity:1;transform:none}
+.mk-tilt.mk-in.mk-done{transition:transform .2s ease-out,box-shadow .25s ease-out,opacity .3s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)}
+.mk-tilt.mk-in.mk-done:hover{box-shadow:0 26px 50px -24px var(--mk-glow,rgba(0,0,0,.55))}
+@keyframes mk-rise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+.mk-hi{animation:mk-rise .5s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--mk-d,0s)}
+.mk-shine{position:relative;overflow:hidden}
+.mk-shine::after{content:"";position:absolute;inset-block:0;inline-size:40%;inset-inline-start:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:inset-inline-start .7s ease;pointer-events:none}
+.mk-shine:hover::after{inset-inline-start:120%}
+@media (prefers-reduced-motion:reduce){.mk-rv,.mk-hi{opacity:1!important;transform:none!important;animation:none!important;transition:none!important;filter:none!important}.mk-tilt{transform:none!important;transition:none!important}.mk-progress{display:none}.mk-shine::after{display:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="mesh"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#2a3563" stroke-width="1" fill="none"><path d="M80 120L260 60L420 170L610 90L800 200L1010 110L1140 230"/><path d="M130 420L330 340L520 460L740 380L960 500L1150 410"/><path d="M60 700L240 620L460 720L690 640L900 740L1120 650"/><path d="M260 60L330 340M420 170L520 460M610 90L740 380M800 200L960 500M1010 110L1150 410M330 340L240 620M520 460L460 720M740 380L690 640"/></g><g fill="#3a4680"><circle cx="260" cy="60" r="4"/><circle cx="420" cy="170" r="4"/><circle cx="610" cy="90" r="4"/><circle cx="800" cy="200" r="4"/><circle cx="330" cy="340" r="4"/><circle cx="520" cy="460" r="4"/><circle cx="740" cy="380" r="4"/><circle cx="960" cy="500" r="4"/><circle cx="240" cy="620" r="4"/><circle cx="460" cy="720" r="4"/><circle cx="690" cy="640" r="4"/></g><circle class="beat" cx="740" cy="380" r="7" fill="#f5a524"/></svg></div>
+<div class="wrap">
+<nav aria-label="التنقل الرئيسي">
+ <a class="brand" href="#main" aria-label="الصفحة الرئيسية لـ DDLGate">
+  <svg width="38" height="42" viewBox="0 0 76 84" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f5a524"/></linearGradient></defs><path d="M38 3 69 15v26c0 21-13 34-31 40C20 75 7 62 7 41V15Z" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-linejoin="round"/><g stroke="#f5a524" stroke-width="2" opacity=".75"><path d="M38 3 69 15M38 3 7 15M7 15v26M69 15v26M7 41c0 21 13 34 31 40M69 41C69 62 56 75 38 81"/></g><g fill="#ffd27a"><circle cx="38" cy="3" r="3.4"/><circle cx="69" cy="15" r="3.4"/><circle cx="7" cy="15" r="3.4"/><circle cx="7" cy="41" r="3.4"/><circle cx="69" cy="41" r="3.4"/><circle cx="38" cy="81" r="3.4"/></g><path d="M38 28a9 9 0 0 1 9 9v4H29v-4a9 9 0 0 1 9-9Zm0 4.5a4.5 4.5 0 0 0-4.5 4.5v4h9v-4A4.5 4.5 0 0 0 38 32.5Z" fill="url(#g)"/><rect x="26" y="41" width="24" height="19" rx="4" fill="url(#g)"/><circle cx="38" cy="49" r="3" fill="#080c18"/><rect x="36.6" y="49" width="2.8" height="6.5" rx="1.4" fill="#080c18"/></svg>
+  <span><bdi lang="en">DDLGate</bdi><small>من <bdi lang="en">OmniMesh</bdi></small></span></a>
+ <div class="links"><a href="../" lang="en" hreflang="en" dir="ltr">English</a><a href="#how">كيف يعمل</a><a href="#agents">الوكلاء</a><a href="#limits">حدود الفحص</a><a class="btn" href="#install">التثبيت</a></div>
+</nav>
+<main id="main" tabindex="-1">
+<div class="hero">
+ <div>
+  <span class="eyebrow"><i class="dot"></i> فحص الترحيلات في <bdi lang="en">Laravel + PostgreSQL</bdi></span>
+  <h1>اكتشف الترحيلات التي <em>تفرض أقفالًا على جداولك</em> قبل نشرها.</h1>
+  <p class="lead">يقرأ <bdi lang="en">DDLGate</bdi> ملفات الترحيل وينبّهك إلى الأوامر التي يمكن للفحص رصدها والتي قد تمنع الكتابة أو تفرض أقفالًا قوية، ثم يقترح بدائل أكثر أمانًا. ويمكن لوكيل البرمجة إجراء الفحص قبل النشر أو أثناء مراجعة الترحيل.</p>
+  <div class="cta"><a class="btn primary" href="#install">أضفه إلى وكيلك</a><a class="btn" href="#how">اطّلع على طريقة العمل</a><a class="btn" href="#play">العب التجربة في دقيقتين</a></div>
+  <div class="stats"><div><b>15</b>قاعدة</div><div><b>1</b>برنامج نصي</div><div><b>0</b>تبعيات إضافية</div></div>
+ </div>
+ <div class="term" dir="ltr" lang="en">
+  <div class="term-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span style="margin-inline-start:10px">Historical capture (former name): تسجيل تاريخي بالاسم السابق للمثال غير الآمن المرفق</span></div>
+  <pre><span class="ln l2 catch"><span class="err">ERROR LS-02</span> <span class="path">examples/unsafe/2026_01_02_000001_raw_index.php:9 [orders]</span>
+  CREATE INDEX CONCURRENTLY inside the migration transaction fails.
+<span class="fix">  Fix: Set public $withinTransaction = false; on the migration class.</span>
+</span><span class="ln l3 catch"><span class="err">ERROR LS-03</span> <span class="path">examples/unsafe/2026_01_02_000001_raw_index.php:10 [orders]</span>
+  CREATE INDEX on 'orders' without CONCURRENTLY blocks writes.
+<span class="fix">  Fix: Use CREATE INDEX CONCURRENTLY and set public $withinTransaction = false;</span>
+</span><span class="ln l4 catch warning"><span class="err">WARN LS-13</span> <span class="path">examples/unsafe/2026_01_02_000001_raw_index.php:10</span>
+  This migration takes a strong lock but never sets lock_timeout.
+<span class="fix">  Fix: Run SET LOCAL lock_timeout = '5s' first so the migration fails fast instead of queueing.</span>
+</span><span class="ln l5 catch"><span class="err">ERROR LS-07</span> <span class="path">examples/unsafe/2026_01_02_000001_raw_index.php:11 [orders]</span>
+  SET NOT NULL on 'orders' scans the table under ACCESS EXCLUSIVE.
+<span class="fix">  Fix: ADD CONSTRAINT ... CHECK (col IS NOT NULL) NOT VALID; VALIDATE CONSTRAINT; then SET NOT NULL.</span>
+</span><span class="ln l6 path">ddlgate: 1 file(s) scanned, 3 error(s), 1 warning(s)</span></pre>
+ </div>
+</div>
+<section id="play" style="--play-accent:#f5a524;--play-on:#111"><h2>اشعر بالمشكلة في دقيقتين</h2><p class="play-copy"><strong>لا تكسر الإنتاج.</strong> <a href="../play/index.html">العب Lock Watch</a>: اكتشف أسطر الـ migration التي تقفل جدولاً مزدحماً.</p><div class="play-actions"><button type="button" class="btn primary" data-play-open="../play/index.html" hidden aria-haspopup="dialog" aria-controls="play-dialog" aria-describedby="play-note">العب Lock Watch</button><button type="button" class="btn primary" data-play-open="../play/rule-roundup.html" hidden aria-haspopup="dialog" aria-controls="play-dialog" aria-describedby="play-note">العب Rule Roundup</button></div><noscript><p class="play-copy"><a href="../play/index.html">Lock Watch</a> <a href="../play/rule-roundup.html">Rule Roundup</a> </p></noscript><p class="play-note" id="play-note">هذا تمرين تدريبي بالمحاكاة، وليس نتيجة فحص حقيقية.</p><dialog class="play-dialog" id="play-dialog" aria-label="لعبة التدريب التفاعلية"><div class="play-dialog-bar"><div class="play-tabs" role="group" aria-label="اختر لعبة"><button type="button" data-game-tab="../play/index.html" aria-pressed="false">Lock Watch</button><button type="button" data-game-tab="../play/rule-roundup.html" aria-pressed="false">Rule Roundup</button></div><a href="../play/index.html" target="_self" data-play-full>افتح الصفحة الكاملة</a><button type="button" class="play-close" aria-label="إغلاق">إغلاق</button></div><iframe title="لعبة التدريب التفاعلية" allow="autoplay 'none'; fullscreen" tabindex="0"></iframe></dialog></section>
+<section id="how">
+ <h2>الفحص في ثلاث خطوات</h2>
+ <p class="sub">يتألف <bdi lang="en">DDLGate</bdi> من سكربت واحد يستخدم مكتبة <bdi lang="en">Python 3</bdi> القياسية. وتوضح تعليمات المهارة (<bdi lang="en">Skill</bdi>) لوكيلك متى يجري الفحص وكيف يقرأ نتائجه.</p>
+ <div class="grid3">
+  <div class="card"><div class="n">1</div><h3>اكتب الترحيل</h3><p>يكتب وكيلك ترحيل <bdi lang="en">Laravel</bdi> أو ملف <bdi lang="en">SQL</bdi> لـ <bdi lang="en">PostgreSQL</bdi>، أو يعدّله كالمعتاد.</p></div>
+  <div class="card"><div class="n">2</div><h3>شغّل الفحص</h3><p>يفحص الوكيل الملفات المعدّلة باستخدام <bdi lang="en">DDLGate</bdi>. وتبيّن كل نتيجة القاعدة المعنية والملف والسطر والجدول عند تحديده.</p></div>
+  <div class="card"><div class="n">3</div><h3>طبّق البديل الأكثر أمانًا</h3><p>تتضمن كل نتيجة اقتراحًا عمليًا، ليتمكن الوكيل من تعديل الأمر وإعادة الفحص.</p></div>
+ </div>
+</section>
+<section id="agents">
+ <h2>مهارة واحدة للوكلاء الذين تستخدمهم</h2>
+ <p class="sub">يتضمن المشروع مجلدات خاصة بالأدوات وإرشادات إعداد لكل أداة في ملف <bdi lang="en">vendors/README.md</bdi>. ولا يزال التثبيت والاكتشاف داخل الوكلاء غير مؤكدين.</p>
+ <div class="agents"><span class="chip" dir="ltr" lang="en">Claude Code</span><span class="chip" dir="ltr" lang="en">Codex</span><span class="chip" dir="ltr" lang="en">Gemini CLI</span><span class="chip" dir="ltr" lang="en">OpenCode</span><span class="chip" dir="ltr" lang="en">GitHub Copilot</span><span class="chip" dir="ltr" lang="en">Cursor</span><span class="chip" dir="ltr" lang="en">Antigravity</span></div>
+</section>
+<section id="install">
+ <h2>التثبيت</h2>
+ <p class="sub">ترد التفاصيل في ملف <bdi lang="en">README</bdi>. تتطلب أوامر التثبيت من السجل نشر المستودع.</p>
+ <div class="tabs" role="tablist" aria-label="خطوات التثبيت حسب الوكيل">
+  <button type="button" role="tab" id="tab-t1" aria-controls="t1" data-t="t1" aria-selected="true" tabindex="0" dir="ltr" lang="en">Claude Code</button>
+  <button type="button" role="tab" id="tab-t2" aria-controls="t2" data-t="t2" aria-selected="false" tabindex="-1" dir="ltr" lang="en">Codex</button>
+  <button type="button" role="tab" id="tab-t3" aria-controls="t3" data-t="t3" aria-selected="false" tabindex="-1" dir="ltr" lang="en">Gemini CLI</button>
+  <button type="button" role="tab" id="tab-t4" aria-controls="t4" data-t="t4" aria-selected="false" tabindex="-1" dir="ltr" lang="en">OpenCode</button>
+  <button type="button" role="tab" id="tab-t5" aria-controls="t5" data-t="t5" aria-selected="false" tabindex="-1" dir="ltr" lang="en">GitHub Copilot</button>
+  <button type="button" role="tab" id="tab-t6" aria-controls="t6" data-t="t6" aria-selected="false" tabindex="-1" dir="ltr" lang="en">Cursor</button>
+  <button type="button" role="tab" id="tab-t7" aria-controls="t7" data-t="t7" aria-selected="false" tabindex="-1" dir="ltr" lang="en">Antigravity</button>
+ </div>
+ <div class="pane" role="tabpanel" id="t1" aria-labelledby="tab-t1" tabindex="0"><pre dir="ltr" lang="en"><code>/plugin marketplace add QidarSarhan/ddlgate
+/plugin install ddlgate@ddlgate</code></pre></div>
+ <div class="pane" role="tabpanel" id="t2" aria-labelledby="tab-t2" tabindex="0" hidden><p>فكّ ضغط الحزمة في أحد مساري المهارات التاليين.</p><pre dir="ltr" lang="en"><code>ddlgate-skill.zip
+.agents/skills/
+~/.agents/skills/</code></pre></div>
+ <div class="pane" role="tabpanel" id="t3" aria-labelledby="tab-t3" tabindex="0" hidden><pre dir="ltr" lang="en"><code>gemini extensions install https://github.com/QidarSarhan/ddlgate</code></pre></div>
+ <div class="pane" role="tabpanel" id="t4" aria-labelledby="tab-t4" tabindex="0" hidden><p>فكّ ضغط الحزمة في مجلد المهارات.</p><pre dir="ltr" lang="en"><code>ddlgate-skill.zip
+.opencode/skills/</code></pre></div>
+ <div class="pane" role="tabpanel" id="t5" aria-labelledby="tab-t5" tabindex="0" hidden><p>فكّ ضغط الحزمة في أحد مساري المهارات التاليين.</p><pre dir="ltr" lang="en"><code>ddlgate-skill.zip
+.github/skills/
+~/.copilot/skills/</code></pre></div>
+ <div class="pane" role="tabpanel" id="t6" aria-labelledby="tab-t6" tabindex="0" hidden><p>انسخ مجلد المهارة إلى المسار التالي.</p><pre dir="ltr" lang="en"><code>.cursor/skills/ddlgate/</code></pre></div>
+ <div class="pane" role="tabpanel" id="t7" aria-labelledby="tab-t7" tabindex="0" hidden><p>انسخ مجلد المهارة إلى أحد المسارين التاليين.</p><pre dir="ltr" lang="en"><code>.agents/skills/ddlgate/
+~/.gemini/config/skills/ddlgate/</code></pre></div>
+ <script>(function(){var bs=[].slice.call(document.querySelectorAll('.tabs button'));
+function sel(b,f){bs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});document.querySelectorAll('.pane').forEach(function(p){p.hidden=p.id!==b.dataset.t});if(f)b.focus()}
+bs.forEach(function(b,i){
+b.addEventListener('click',function(){sel(b)});
+b.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowLeft')n=bs[(i+1)%bs.length];else if(k==='ArrowRight')n=bs[(i+bs.length-1)%bs.length];else if(k==='Home')n=bs[0];else if(k==='End')n=bs[bs.length-1];if(n){e.preventDefault();sel(n,true)}})});
+sel(bs[0])})()</script>
+</section>
+<section id="evidence">
+ <h2>أدلة الفحص</h2>
+ <div class="grid3">
+  <div class="card"><h3>مثال على المخرجات</h3><p>تعرض الطرفية أعلاه تسجيلًا تاريخيًا لمخرجات فحص المثال غير الآمن المرفق.</p></div>
+  <div class="card"><h3>الاختبارات</h3><p>يتضمن المشروع اختبارات وحدات تتحقق من القواعد وتعمل باستخدام مكتبة <bdi lang="en">Python</bdi> القياسية.</p></div>
+  <div class="card"><h3>درجات التوثيق</h3><p>توضح مراجع القواعد درجة توثيق سلوك الأقفال في <bdi lang="en">PostgreSQL</bdi> باستخدام الوسوم <bdi class="evidence-labels" dir="ltr" lang="en">DOCUMENTED / PARTIAL / UNVERIFIED</bdi>.</p></div>
+ </div>
+</section>
+<section id="limits">
+ <h2>حدود الفحص</h2>
+ <div class="limits"><ul>
+  <li>قد يحدث انقطاع حتى إن لم يُظهر الفحص أي نتائج. يقرأ الفحص نص الأوامر دون قياس حجم الجداول أو حمل قاعدة البيانات الفعلي.</li>
+  <li>يعمل الفحص دون الاتصال بقاعدة البيانات أو تنفيذ الترحيلات.</li>
+  <li>قد يتجاوز الفحص أسماء الجداول الديناميكية وبعض صيغ الاستدعاء، وكذلك أوامر <bdi lang="en">SQL</bdi> الموجودة في متغيرات أو ملفات خارجية أو أوامر تُبنى بضمّ سلاسل نصية.</li>
+ </ul></div>
+</section>
+
+<section id="community" aria-labelledby="community-heading">
+    <div class="community-header">
+      <span class="community-kicker">انضم إلينا</span>
+      <h2 id="community-heading" class="community-title">مجتمع المشروع</h2>
+      <p class="community-subtitle">سواء كنت تقدم تحسينات برمجية، أو تشارك في حل المشكلات، فإن مساهمتك هي المحرك الأساسي لنجاح هذا المشروع.</p>
+    </div>
+
+    <div class="community-grid">
+      <!-- البطاقة الأولى: المساهمة -->
+      <article class="community-card" aria-labelledby="contribute-title">
+        <div class="card-head">
+          <div class="card-title-row">
+            <div class="card-icon contribute" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="18" r="3"></circle>
+                <circle cx="6" cy="6" r="3"></circle>
+                <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
+                <line x1="6" y1="9" x2="6" y2="21"></line>
+              </svg>
+            </div>
+            <h3 id="contribute-title" class="card-title">المساهمة</h3>
+          </div>
+          <p class="card-summary">شارك في تطوير الشفرة المصدرية، أو أبلغ عن العيوب، أو انضم للنقاشات الهندسية، أو اختر مهمتك الأولى لبدء المساهمة.</p>
+        </div>
+
+        <ul class="community-links">
+          <li>
+            <a class="community-link-btn" href="https://github.com/QidarSarhan/ddlgate/issues">
+              <span class="link-inner-left">
+                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span class="link-text">المشكلات (Issues)</span>
+              </span>
+              <span class="link-badge">تتبع الأخطاء</span>
+              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="community-link-btn" href="https://github.com/QidarSarhan/ddlgate/discussions">
+              <span class="link-inner-left">
+                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span class="link-text">المناقشات (Discussions)</span>
+              </span>
+              <span class="link-badge">منتدى الحوار</span>
+              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="community-link-btn" href="https://github.com/QidarSarhan/ddlgate/releases">
+              <span class="link-inner-left">
+                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                  <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                </svg>
+                <span class="link-text">الإصدارات (Releases)</span>
+              </span>
+              <span class="link-badge">سجل التغييرات</span>
+              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="community-link-btn" href="https://github.com/QidarSarhan/ddlgate/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22">
+              <span class="link-inner-left">
+                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span class="link-text">مهام مناسبة للمبتدئين (Good first issues)</span>
+              </span>
+              <span class="link-badge">نقطة انطلاق</span>
+              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </article>
+
+      <!-- البطاقة الثانية: الدعم -->
+      </div>
+  <style>.community-grid{grid-template-columns:minmax(0,42rem);justify-content:center}</style></section>
+</main>
+<footer class="mk-footer" data-mk-footer>
+<div class="mk-f-grid">
+<div><span class="mk-f-name">DDLGate</span><p class="mk-f-muted">جزء من منظومة OmniMesh</p></div>
+<nav aria-label="المشروع"><p class="mk-f-h">المشروع</p><ul><li><a href="https://github.com/QidarSarhan/ddlgate" rel="noopener">الكود المصدري</a></li><li><a href="https://github.com/QidarSarhan/ddlgate/issues" rel="noopener">المشكلات</a></li><li><a href="https://github.com/QidarSarhan/ddlgate/discussions" rel="noopener">النقاشات</a></li><li><a href="https://github.com/QidarSarhan/ddlgate/releases" rel="noopener">الإصدارات</a></li></ul></nav>
+<nav aria-label="استكشف"><p class="mk-f-h">استكشف</p><ul><li><a href="../play/index.html">العب</a></li><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="#">العودة إلى الأعلى</a></li></ul></nav>
+<nav aria-label="قانوني"><p class="mk-f-h">قانوني</p><ul><li>الرخصة: Apache-2.0</li><li><a href="https://github.com/QidarSarhan/ddlgate/blob/main/LICENSE" rel="noopener">اقرأ الرخصة</a></li><li>لا توجد سكربتات تتبع في هذا الموقع.</li></ul></nav>
+</div>
+<p class="mk-f-note">وسوم الأدلة المعتمدة هي <bdi dir="ltr" lang="en">DOCUMENTED / PARTIAL / UNVERIFIED</bdi>.</p><div class="mk-f-bar"><span>© 2026 Qidar Sarhan</span><span>قبل الإصدار: لم يُنشر بعد</span></div>
+</footer>
+</div>
+<script data-play>
+
+(function () {
+  'use strict';
+  var section = document.getElementById('play');
+  if (!section) return;
+  var openers = section.querySelectorAll('[data-play-open]');
+  var dialog = section.querySelector('.play-dialog');
+  if (!dialog || !openers.length) return;
+  if (typeof dialog.showModal !== 'function') {
+    // No <dialog> support: openers become plain links to the full game pages.
+    openers.forEach(function (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', function () { window.location.href = btn.getAttribute('data-play-open'); });
+    });
+    return;
+  }
+  var frame = dialog.querySelector('iframe');
+  var full = dialog.querySelector('[data-play-full]');
+  var tabs = dialog.querySelectorAll('[data-game-tab]');
+  var last = null;
+  function load(src) {
+    frame.src = src;
+    if (full) full.href = src;
+    tabs.forEach(function (tab) {
+      tab.setAttribute('aria-pressed', tab.getAttribute('data-game-tab') === src ? 'true' : 'false');
+    });
+  }
+  openers.forEach(function (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      if (dialog.open) return;
+      last = btn;
+      dialog.showModal();
+      load(btn.getAttribute('data-play-open'));
+      frame.focus();
+    });
+  });
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      load(tab.getAttribute('data-game-tab'));
+      frame.focus();
+    });
+  });
+  frame.addEventListener('load', function () {
+    if (!dialog.open || !frame.contentDocument) return;
+    // Keyboard events within the game do not bubble to the dialog.
+    frame.contentDocument.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !dialog.open) return;
+      event.preventDefault();
+      dialog.close();
+    }, true);
+  });
+  dialog.querySelector('.play-close').addEventListener('click', function () {
+    dialog.close();
+  });
+  dialog.addEventListener('close', function () {
+    frame.removeAttribute('src');
+    if (last) last.focus();
+  });
+})();
+
+</script>
+<script data-mk>window.__MK={"scene": "shield", "float": ".term", "c1": "#f5a524", "c2": "#ffd27a", "ok": "#2bd576", "cx": 0.48, "cy": 0.52, "size": 0.8, "alpha": 0.34, "hide": ".mesh svg"};
+if(window.innerWidth<700){window.__MK.alpha=Math.min(window.__MK.alpha||.4,.2);}
+/* OmniMesh motion kit. Vanilla JS, no dependencies. Config: window.__MK = {scene,c1,c2,ok,cx,alpha,light} */
+(function () {
+  'use strict';
+  var C = window.__MK || {};
+  C.scene = C.scene || 'shield'; C.c1 = C.c1 || '#f5a524'; C.c2 = C.c2 || '#ffd27a'; C.ok = C.ok || '#2bd576';
+  C.cx = C.cx == null ? 0.74 : C.cx; C.alpha = C.alpha || 0.6;
+  var motionPreference = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  var RM = !!(motionPreference && motionPreference.matches);
+  var FINE = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+  var doc = document, root = doc.documentElement;
+  var motionCallbacks = [];
+  function $$(s, r) { return [].slice.call((r || doc).querySelectorAll(s)); }
+  function updateMotionPreference(event) {
+    RM = event.matches;
+    motionCallbacks.forEach(function (callback) { callback(); });
+  }
+  if (motionPreference) {
+    if (motionPreference.addEventListener) motionPreference.addEventListener('change', updateMotionPreference);
+    else motionPreference.addListener(updateMotionPreference);
+  }
+  root.style.setProperty('--mk-c1', C.c1);
+  root.style.setProperty('--mk-glow', C.glow || (C.c1 + '66'));
+
+  function findHero() {
+    var h = doc.querySelector('h1'); if (!h) return null;
+    var best = h, e = h.parentElement, lim = Math.max(innerHeight * 1.5, 900);
+    while (e && e.tagName !== 'BODY' && e.tagName !== 'MAIN' && e.tagName !== 'HTML') {
+      if (e.getBoundingClientRect().height <= lim) best = e; else break;
+      e = e.parentElement;
+    }
+    return best;
+  }
+  var hero = findHero();
+
+  function initProgress() {
+    var bar = doc.createElement('div'); bar.className = 'mk-progress'; bar.setAttribute('aria-hidden', 'true');
+    doc.body.appendChild(bar);
+    var tick = false;
+    function upd() { tick = false; if (RM) return; var m = root.scrollHeight - innerHeight; root.style.setProperty('--mk-p', m > 0 ? Math.min(1, scrollY / m).toFixed(4) : 0); }
+    addEventListener('scroll', function () { if (!RM && !tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+    motionCallbacks.push(function () { if (!RM && !tick) upd(); });
+  }
+
+  function initHeroIntro() {
+    if (!hero) return;
+    var sel = 'h1, h1 ~ p, .eyebrow, [class*=eyebrow], .lead, .cta, .actions, .stats, .metrics';
+    var seen = [], i = 0;
+    $$(sel, hero).forEach(function (el) {
+      if (seen.indexOf(el) > -1 || el.closest('.term,pre,figure')) return;
+      seen.push(el); el.style.setProperty('--mk-d', (0.08 * i++).toFixed(2) + 's'); el.classList.add('mk-hi');
+    });
+    $$('.btn.primary, .btn-primary, .cta a:first-child', hero).forEach(function (b) { b.classList.add('mk-shine'); });
+  }
+
+  function initReveal() {
+    if (!('IntersectionObserver' in window)) return;
+    var sel = 'section h2, section .sub, .card, article, .pipeline li, .chip, .limits li, .limits, .pane, .tabs, .title-block, .ledger, .agents-list li, footer';
+    var els = $$(sel).filter(function (el) { return !(hero && hero.contains(el)); });
+    els = els.filter(function (el) { return !els.some(function (o) { return o !== el && o.contains(el); }); });
+    var tiltSel = '.card, .pane, article, .pipeline li, .ledger';
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target; io.unobserve(el); el.classList.add('mk-in');
+        if (el.classList.contains('mk-tilt')) setTimeout(function () { el.classList.add('mk-done'); }, 1100);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) {
+      var sibs = el.parentElement ? [].slice.call(el.parentElement.children) : [el];
+      el.style.setProperty('--mk-d', (Math.min(sibs.indexOf(el), 6) * 0.07).toFixed(2) + 's');
+      el.classList.add('mk-rv');
+      if (FINE && el.matches(tiltSel)) el.classList.add('mk-tilt');
+      io.observe(el);
+    });
+    if (!FINE) return;
+    $$('.mk-tilt').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        if (RM) return;
+        var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', function () { if (RM) return; el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+    });
+    motionCallbacks.push(function () {
+      if (!RM) return;
+      $$('.mk-tilt').forEach(function (el) {
+        el.style.removeProperty('--rx');
+        el.style.removeProperty('--ry');
+      });
+    });
+  }
+
+  function initCounters() {
+    if (!('IntersectionObserver' in window)) return;
+    var leaves = $$('.stats *, .metrics *, .facts *, [class*=stat] *').filter(function (el) {
+      return el.children.length === 0 && /^\d{1,4}$/.test(el.textContent.trim());
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (RM || !en.isIntersecting) return; io.unobserve(en.target);
+        leaves.splice(leaves.indexOf(en.target), 1);
+        var el = en.target, n = parseInt(el.textContent.trim(), 10), t0 = performance.now();
+        el.setAttribute('aria-label', String(n));
+        (function step(now) {
+          var p = RM ? 1 : Math.min(1, (now - t0) / 1100), v = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(n * v));
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    function applyMotionPreference() {
+      if (RM) io.disconnect();
+      else leaves.forEach(function (el) { io.observe(el); });
+    }
+    applyMotionPreference();
+    motionCallbacks.push(applyMotionPreference);
+  }
+
+  /* ---------- 3D scenes: each returns {n:[[x,y,z]], e:[[i,j]], dn:dotCount, polys?, upd?(t)} ---------- */
+  var B = {};
+  B.shield = function () {
+    var P = [[0, -1.15], [.95, -.78], [.95, .22], [.6, .88], [0, 1.2], [-.6, .88], [-.95, .22], [-.95, -.78]], Z = [-.34, 0, .34], n = [], e = [], L = P.length, i, k;
+    for (k = 0; k < 3; k++) P.forEach(function (p) { var s = 1 - Math.abs(Z[k]) * .35; n.push([p[0] * s, p[1] * s, Z[k]]); });
+    for (k = 0; k < 3; k++) for (i = 0; i < L; i++) { e.push([k * L + i, k * L + (i + 1) % L]); if (k < 2) e.push([k * L + i, (k + 1) * L + i]); }
+    var c = n.length; n.push([0, 0, 0]); for (i = 0; i < L; i++) e.push([c, L + i]);
+    var sh = []; for (i = 0; i <= 8; i++) { var a = Math.PI * i / 8; sh.push(n.length); n.push([Math.cos(a) * .2, -.05 - Math.sin(a) * .26, 0]); }
+    for (i = 0; i < 8; i++) e.push([sh[i], sh[i + 1]]);
+    var bx = [[-.3, -.05], [.3, -.05], [.3, .5], [-.3, .5]].map(function (q) { n.push([q[0], q[1], 0]); return n.length - 1; });
+    for (i = 0; i < 4; i++) e.push([bx[i], bx[(i + 1) % 4]]);
+    return { n: n, e: e, dn: n.length };
+  };
+  B.arch = function () {
+    var n = [], e = [], R = 1, seg = 16, i;
+    [-.45, .45].forEach(function (z) {
+      var s = n.length; for (i = 0; i <= seg; i++) { var a = Math.PI * i / seg; n.push([Math.cos(a) * R, -Math.sin(a) * R, z]); }
+      for (i = 0; i < seg; i++) e.push([s + i, s + i + 1]);
+      var l = n.length; n.push([R, 0, z], [R, 1.25, z], [-R, 0, z], [-R, 1.25, z]);
+      e.push([s, l], [l, l + 1], [s + seg, l + 2], [l + 2, l + 3]);
+    });
+    var half = seg + 5; for (i = 0; i <= seg; i += 2) e.push([i, half + i]);
+    var dn = n.length, g = n.length;
+    for (i = -3; i <= 3; i++) n.push([i * .5, 1.25, -1.3], [i * .5, 1.25, 1.3], [-1.6, 1.25, i * .43], [1.6, 1.25, i * .43]);
+    for (i = 0; i < 7; i++) e.push([g + i * 4, g + i * 4 + 1], [g + i * 4 + 2, g + i * 4 + 3]);
+    return { n: n, e: e, dn: dn };
+  };
+  B.mask = function () {
+    var P = [], n = [], i, base = [];
+    for (i = 0; i < 7; i++) { var y = -1 + i * .33, w = .5 + ((i * 37) % 7) / 7 * .9, z = ((i % 3) - 1) * .35; base.push(w); P.push({ y: y, z: z, w: w, k: 'bar' }); }
+    n.push([1.25, .1, .4]);
+    return { n: n, e: [], dn: 1, polys: P, focus: 0, upd: function (t) { P.forEach(function (p, i) { p.w = base[i] * (.7 + .3 * Math.sin(t * .9 + i * .8)); }); } };
+  };
+  B.lattice = function () {
+    var n = [], e = [], cols = 5, rows = 4, s = .55, r, c, k;
+    for (r = 0; r < rows; r++) for (c = 0; c < cols; c++) {
+      var cx = (c - (cols - 1) / 2) * s * 2, cy = (r - (rows - 1) / 2) * s * 2, b = n.length;
+      for (k = 0; k < 8; k++) { var a = Math.PI / 4 * k; n.push([cx + Math.cos(a) * s * .9, cy + Math.sin(a) * s * .9, 0]); }
+      for (k = 0; k < 8; k++) e.push([b + k, b + (k + 3) % 8]);
+    }
+    return { n: n, e: e, dn: n.length, upd: function (t) { n.forEach(function (v) { v[2] = Math.sin(v[0] * 1.3 + t) * .06 + Math.cos(v[1] * 1.1 - t * .8) * .05; }); } };
+  };
+  B.diff = function () {
+    var P = [], n = [], e = [], i;
+    [-.55, .55].forEach(function (z, pl) {
+      for (i = 0; i < 8; i++) {
+        var w = .4 + ((i * 53 + pl * 17) % 9) / 9 * .7, hot = i === 3;
+        P.push({ y: -1 + i * .28, z: z, x0: -1.1, w: w * 2, h: .12, k: hot ? (pl ? 'add' : 'del') : 'ctx' });
+      }
+    });
+    for (i = 0; i < 8; i++) { n.push([-1.1, -1 + i * .28 + .06, -.55], [-1.1, -1 + i * .28 + .06, .55]); e.push([2 * i, 2 * i + 1]); }
+    return { n: n, e: e, dn: n.length, polys: P };
+  };
+  B.grid = function () {
+    var n = [], e = [], W = 13, H = 8, x, y;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) n.push([(x - (W - 1) / 2) * .2, (y - (H - 1) / 2) * .2, 0]);
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) { var i = y * W + x; if (x < W - 1) e.push([i, i + 1]); if (y < H - 1) e.push([i, i + W]); }
+    return { n: n, e: e, dn: n.length, upd: function (t) { for (var i = 0; i < n.length; i++) { var gx = i % W, gy = (i / W) | 0; n[i][2] = Math.sin(gx * .55 + t * 1.1) * .18 + Math.cos(gy * .7 - t * .9) * .14; } } };
+  };
+  var CFG = {
+    shield: { b: B.shield, ax: -.12, ay: .3, amp: .32, sc: 1 },
+    arch: { b: B.arch, ax: -.42, ay: .6, amp: .45, sc: .78 },
+    mask: { b: B.mask, ax: -.25, ay: .35, amp: .4, sc: .95 },
+    lattice: { b: B.lattice, ax: -.95, ay: .25, amp: .35, sc: .62 },
+    diff: { b: B.diff, ax: -.2, ay: .65, amp: .35, sc: .9 },
+    grid: { b: B.grid, ax: -.85, ay: .35, amp: .4, sc: .85 }
+  };
+
+  function rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/(.)/g, '$1$1'); return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; }
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')'; }
+
+  function initScene() {
+    if (C.scene === 'none' || !hero) return; var cfg = CFG[C.scene] || CFG.shield;
+    var canvas = doc.createElement('canvas'); canvas.className = 'mk-scene'; canvas.setAttribute('aria-hidden', 'true');
+    var fallback = doc.createElement('span'); fallback.className = 'mk-scene-fallback'; canvas.appendChild(fallback);
+    hero.classList.add('mk-hero'); hero.insertBefore(canvas, hero.firstChild);
+    if (C.hide) $$(C.hide).forEach(function (el) { el.style.display = 'none'; });
+    var ctx = canvas.getContext('2d'); if (!ctx) return;
+    var sc = cfg.b(), c1 = rgb(C.c1), c2 = rgb(C.c2 || C.c1), ok = rgb(C.ok), red = rgb('#ff5d6c');
+    var W = 0, H = 0, CX = 0, CY = 0, S = 0, dpr = 1, D = 3.4, ax = cfg.ax, ay = cfg.ay, mx = .5, my = .5;
+    var vis = true, frames = 0, slow = 0, last = 0, stopped = false, narrow = false;
+    var frameId;
+    window.__MKstats = { frames: 0, scene: C.scene, slow: 0, rm: RM };
+
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; narrow = W < 720;
+      canvas.width = Math.max(1, Math.round(W * dpr)); canvas.height = Math.max(1, Math.round(H * dpr));
+      CX = W * (narrow ? .5 : C.cx); CY = H * (narrow ? .5 : (C.cy == null ? .5 : C.cy));
+      S = (narrow ? Math.min(W * .34, H * .26) : Math.min(W * .3, H * .4)) * cfg.sc * (C.size || 1);
+    }
+    function pr(v) {
+      var cy = Math.cos(ay), sy = Math.sin(ay), x1 = v[0] * cy + v[2] * sy, z1 = -v[0] * sy + v[2] * cy;
+      var cx = Math.cos(ax), sx = Math.sin(ax), y2 = v[1] * cx - z1 * sx, z2 = v[1] * sx + z1 * cx, s = D / (D + z2);
+      return [CX + x1 * S * s, CY + y2 * S * s, s];
+    }
+    function depthA(s) { return Math.max(.12, Math.min(1, (s - .6) * 1.6)); }
+    function draw(t) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      var A = C.alpha * (narrow ? .55 : 1), i, P = sc.n.map(pr);
+      if (sc.polys) {
+        sc.polys.forEach(function (p) {
+          var x0 = p.x0 != null ? p.x0 : -p.w, ww = p.x0 != null ? p.w : p.w * 2, h = p.h || .2;
+          var q = [[x0, p.y, p.z], [x0 + ww, p.y, p.z], [x0 + ww, p.y + h, p.z], [x0, p.y + h, p.z]].map(pr), col = c1, fa = .32;
+          if (p.k === 'add') { col = ok; fa = .85; } else if (p.k === 'del') { col = red; fa = .85; } else if (p.k === 'ctx') { fa = .13; }
+          ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); for (var k = 1; k < 4; k++) ctx.lineTo(q[k][0], q[k][1]); ctx.closePath();
+          ctx.fillStyle = rgba(col, fa * A * 1.6); ctx.fill(); ctx.strokeStyle = rgba(col, .55 * A); ctx.lineWidth = 1; ctx.stroke();
+        });
+      }
+      ctx.lineWidth = 1.2;
+      sc.e.forEach(function (ed) {
+        var a = P[ed[0]], b = P[ed[1]]; ctx.strokeStyle = rgba(c1, A * .85 * depthA((a[2] + b[2]) / 2));
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      });
+      var pulse = (t * .32) % 1, dn = sc.dn || 0;
+      for (i = 0; i < dn; i++) {
+        var p = P[i], d = Math.abs(i / dn - pulse); d = Math.min(d, 1 - d); var hot = d < .045;
+        ctx.beginPath(); ctx.arc(p[0], p[1], (hot ? 4.2 : 2.3) * p[2], 0, 6.2832);
+        ctx.fillStyle = rgba(hot ? ok : c2, (hot ? .95 : .8) * A * depthA(p[2]) * 1.2); ctx.fill();
+        if (hot) { ctx.beginPath(); ctx.arc(p[0], p[1], 11 * p[2], 0, 6.2832); ctx.strokeStyle = rgba(ok, .4 * A); ctx.stroke(); }
+      }
+      if (sc.focus != null) {
+        var f = P[sc.focus], r = 7 + 3 * Math.sin(t * 3); ctx.beginPath(); ctx.arc(f[0], f[1], r, 0, 6.2832);
+        ctx.strokeStyle = rgba(ok, .9 * A); ctx.lineWidth = 1.6; ctx.stroke(); ctx.fillStyle = rgba(ok, .9 * A); ctx.beginPath(); ctx.arc(f[0], f[1], 3, 0, 6.2832); ctx.fill();
+      }
+    }
+    function frame(now) {
+      if (RM || stopped) return;
+      if (!vis || doc.hidden) { last = 0; frameId = requestAnimationFrame(frame); return; }
+      var t = now / 1000;
+      if (last) { var dt = now - last; if (dt > 34) slow++; else if (slow > 0) slow--; if (slow > 45) { if (dpr > 1) { dpr = 1; size(); slow = 0; } else { stopped = true; return; } } }
+      last = now; frames++; window.__MKstats.frames = frames; window.__MKstats.slow = slow;
+      if (sc.upd) sc.upd(t);
+      ax += (cfg.ax + (my - .5) * -.4 - ax) * .06;
+      ay += (cfg.ay + Math.sin(t * .4) * cfg.amp + (mx - .5) * .8 - ay) * .06;
+      draw(t); frameId = requestAnimationFrame(frame);
+    }
+    function staticScene() {
+      if (sc.upd) sc.upd(2.2);
+      ax = cfg.ax; ay = cfg.ay;
+      draw(2.2);
+    }
+    function resize() { size(); if (RM) staticScene(); else if (stopped) draw(2.2); }
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(hero); else addEventListener('resize', resize);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
+    if (FINE) addEventListener('pointermove', function (e) { if (RM) return; var r = hero.getBoundingClientRect(); mx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))); my = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height))); }, { passive: true });
+    function applyMotionPreference() {
+      window.__MKstats.rm = RM;
+      cancelAnimationFrame(frameId);
+      if (RM) {
+        last = 0; slow = 0; mx = .5; my = .5;
+        staticScene();
+      } else if (!stopped) {
+        frameId = requestAnimationFrame(frame);
+      }
+    }
+    size();
+    applyMotionPreference();
+    motionCallbacks.push(applyMotionPreference);
+  }
+
+
+  function initFloat() {
+    if (!C.float) return;
+    var el = doc.querySelector(C.float); if (!el) return;
+    var rtl = root.dir === 'rtl' || doc.body.dir === 'rtl', sgn = rtl ? -1 : 1, mx = 0, my = 0, cx = 0, cy = 0, vis = true;
+    var frameId;
+    var originalStyle = { transform: el.style.transform, willChange: el.style.willChange, transformStyle: el.style.transformStyle };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(el);
+    if (FINE) addEventListener('pointermove', function (e) { if (RM) return; mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
+    function loop() {
+      if (RM) return;
+      if (vis && !doc.hidden) {
+        cx += (mx - cx) * .08; cy += (my - cy) * .08;
+        var ry = sgn * cx * -2.2, rx = cy * 1.6;
+        el.style.transform = (Math.abs(ry) + Math.abs(rx) < .03) ? 'none' : 'perspective(1500px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      }
+      frameId = requestAnimationFrame(loop);
+    }
+    function applyMotionPreference() {
+      cancelAnimationFrame(frameId);
+      if (RM) {
+        mx = 0; my = 0; cx = 0; cy = 0;
+        Object.assign(el.style, originalStyle);
+      } else {
+        el.style.willChange = 'transform'; el.style.transformStyle = 'preserve-3d';
+        loop();
+      }
+    }
+    applyMotionPreference();
+    motionCallbacks.push(applyMotionPreference);
+  }
+
+  function boot() {
+    RM = !!(motionPreference && motionPreference.matches);
+    try { initProgress(); initHeroIntro(); initReveal(); initCounters(); initScene(); initFloat(); } catch (err) { if (window.console) console.warn('motion-kit', err); }
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
+</body>
+</html>

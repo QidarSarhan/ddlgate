@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DDLGate | فحص مخاطر الأقفال في ترحيلات Laravel وPostgreSQL</title>
+<meta name="description" content="يفحص DDLGate ملفات الترحيل بحثًا عن أوامر قد تعطل الكتابة أو تفرض أقفالًا قوية، ويقترح بدائل أكثر أمانًا.">
+<link rel="alternate" hreflang="en" href="../">
+<link rel="alternate" hreflang="ar" href="./">
+<link rel="canonical" href="https://example.invalid/ddlgate/ar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DDLGate | فحص مخاطر الأقفال في ترحيلات Laravel وPostgreSQL">
+<meta property="og:description" content="يفحص DDLGate ملفات الترحيل بحثًا عن أوامر قد تعطل الكتابة أو تفرض أقفالًا قوية، ويقترح بدائل أكثر أمانًا.">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://example.invalid/ddlgate/ar/">
+<meta property="og:image" content="https://example.invalid/ddlgate/social-card.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DDLGate | Laravel + PostgreSQL">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2076%2084%22%20role%3D%22img%22%20aria-labelledby%3D%22title%22%3E%3Ctitle%20id%3D%22title%22%3EDDLGate%3C%2Ftitle%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd27a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f5a524%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M38%203%2069%2015v26c0%2021-13%2034-31%2040C20%2075%207%2062%207%2041V15Z%22%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cg%20stroke%3D%22%23f5a524%22%20stroke-width%3D%222%22%20opacity%3D%22.75%22%3E%3Cpath%20d%3D%22M38%203%2069%2015M38%203%207%2015M7%2015v26M69%2015v26M7%2041c0%2021%2013%2034%2031%2040M69%2041C69%2062%2056%2075%2038%2081%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffd27a%22%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%223%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%2269%22%20cy%3D%2215%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2215%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2241%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%2269%22%20cy%3D%2241%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2281%22%20r%3D%223.4%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M38%2028a9%209%200%200%201%209%209v4H29v-4a9%209%200%200%201%209-9Zm0%204.5a4.5%204.5%200%200%200-4.5%204.5v4h9v-4A4.5%204.5%200%200%200%2038%2032.5Z%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%2241%22%20width%3D%2224%22%20height%3D%2219%22%20rx%3D%224%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2249%22%20r%3D%223%22%20fill%3D%22%23080c18%22%2F%3E%3Crect%20x%3D%2236.6%22%20y%3D%2249%22%20width%3D%222.8%22%20height%3D%226.5%22%20rx%3D%221.4%22%20fill%3D%22%23080c18%22%2F%3E%3C%2Fsvg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"DDLGate","description":"يفحص DDLGate ملفات الترحيل بحثًا عن أوامر قد تعطل الكتابة أو تفرض أقفالًا قوية، ويقترح بدائل أكثر أمانًا.","programmingLanguage":"Python","inLanguage":"ar","url":"https://example.invalid/ddlgate/ar/","codeRepository":"https://github.com/\u003cowner>/ddlgate"}</script>
+<style>
+:root{--ink:#080c18;--ink2:#0f1526;--panel:#131a30;--line:#2a3560;--edge:#4a5688;--text:#e8ecf8;--mute:#9aa6c6;--amber:#f5a524;--amber2:#ffd27a;--red:#ff5d6c;--green:#2bd576;--r:18px}
+*{box-sizing:border-box}:focus-visible{outline:3px solid var(--amber2);outline-offset:3px;border-radius:6px}@supports not (background-clip:text){h1 em{color:var(--amber2)}}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.65 "Segoe UI", Tahoma, Arial, system-ui, sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--amber2);text-decoration:none}a:hover{text-decoration:underline}
+.mesh{position:fixed;inset:0;overflow:hidden;z-index:-1;background:radial-gradient(1200px 600px at 22% -10%,rgba(245,165,36,.18),transparent 60%),radial-gradient(900px 500px at 95% 20%,rgba(43,213,118,.07),transparent 60%),var(--ink)}
+.mesh svg{position:absolute;inset:0;inline-size:100%;block-size:100%;opacity:.5}
+.wrap{max-inline-size:1120px;margin:0 auto;padding-inline:24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding-block:22px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.2px;color:var(--text)}
+.brand small{font-weight:500;color:var(--mute);margin-inline-start:6px}
+nav .links{display:flex;gap:26px;align-items:center;font-size:15px}
+nav .links a{color:var(--mute)}nav .links a:hover{color:var(--text);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-weight:650;border:1px solid var(--edge);color:var(--text);background:var(--panel);transition:.2s}
+.btn:hover{transform:translateY(-2px);text-decoration:none;border-color:#35406a}
+.btn.primary{background:linear-gradient(135deg,var(--amber),#ff8a3d);color:#1a1100;border:0;box-shadow:0 10px 30px -10px rgba(245,165,36,.7)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;padding-block:56px 72px}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:13px;letter-spacing:normal;text-transform:uppercase;color:var(--amber2);border:1px solid rgba(245,165,36,.35);padding:6px 14px;border-radius:99px;background:rgba(245,165,36,.07)}
+.beat{animation:beat 3s ease-in-out infinite}@keyframes beat{50%{opacity:.3}}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 rgba(245,165,36,.6);animation:pulse 2.4s infinite}
+h1{font-size:clamp(38px,5.4vw,64px);line-height:1.25;margin-block:22px 18px;letter-spacing:normal}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--amber2),var(--amber) 45%,#ff7a45);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--mute);max-inline-size:34em}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-block:30px 26px}
+.stats{display:flex;gap:34px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.stats b{font-variant-numeric:tabular-nums;display:block;font-size:30px;color:var(--text);letter-spacing:normal}
+.term{background:linear-gradient(180deg,#0e1427,#0a0f20);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(245,165,36,.06) inset;overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-block-end:1px solid var(--line);background:#0c1226;font:13px ui-monospace,Consolas,monospace;color:var(--mute)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#2a3358;display:inline-block}
+.term pre{margin:0;padding:20px 22px 24px;font:13.5px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-block-size:330px}
+.ln{display:block;opacity:0;transform:translateY(6px);animation:in .5s forwards}
+.cmd{color:var(--mute)}.cmd b{color:var(--amber2);font-weight:600}
+.err{color:var(--red);font-weight:700}.path{color:#b8c3e6}.fix{color:var(--amber2)}.ok{color:var(--green);font-weight:700}
+.catch{display:block;margin-block:6px;padding:8px 12px;border-inline-start:3px solid var(--red);background:rgba(255,93,108,.08);border-radius:6px}
+.l1{animation-delay:.4s}.l2{animation-delay:1.3s}.l3{animation-delay:2.1s}.l4{animation-delay:3s}.l5{animation-delay:3.9s}.l6{animation-delay:5s}.l7{animation-delay:5.8s}
+@keyframes in{to{opacity:1;transform:none}}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(245,165,36,0)}100%{box-shadow:0 0 0 0 rgba(245,165,36,0)}}
+section{padding-block:72px;border-block-start:1px solid var(--line)}
+h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:normal;margin-block:0 12px}
+.sub{color:var(--mute);max-inline-size:40em;margin-block:0 34px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(245,165,36,.45)}
+.card .n{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(245,165,36,.12);color:var(--amber2);font-weight:800;margin-block-end:16px}
+.card h3{margin-block:0 8px;font-size:19px}.card p{margin:0;color:var(--mute);font-size:15px}
+.agents{display:flex;flex-wrap:wrap;gap:12px}
+.chip{padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:var(--panel);font-weight:600;color:var(--text)}
+.limits{background:linear-gradient(135deg,rgba(255,93,108,.07),rgba(245,165,36,.05));border:1px solid rgba(255,93,108,.25);border-radius:var(--r);padding:28px}
+.limits li{margin-block:8px;color:var(--mute)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-block-end:12px}.tabs button{background:var(--panel);color:var(--mute);border:1px solid var(--edge);border-radius:10px;padding:9px 16px;font:600 14px system-ui;cursor:pointer}.tabs button[aria-selected=true]{color:#1a1100;background:var(--amber);border-color:var(--amber)}
+.pane pre{margin:0;background:#0a0f20;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font:14px/1.7 ui-monospace,Consolas,monospace;color:var(--amber2);overflow:auto}
+footer{padding-block:44px 60px;border-block-start:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:1fr}nav{flex-wrap:wrap;gap:10px}nav .links{gap:14px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.ln{opacity:1;transform:none}}
+.mesh svg{transform:scaleX(-1)}
+.term pre,.pane pre{text-align:start}
+.catch.warning{border-inline-start-color:var(--amber);background:rgba(245,165,36,.08)}
+.warning .err{color:var(--amber2)}
+.evidence-labels{unicode-bidi:isolate}
+.limits ul{padding-inline-start:1.4em}
+.skip-link{position:fixed;inset-block-start:8px;inset-inline-start:10px;z-index:100;background:var(--ink);color:var(--text);padding:8px 12px}.skip-link:not(:focus){clip-path:inset(50%)}
+</style>
+<style data-ctl>.btn,.tabs button{border-color:#a9b4d4}.btn:hover{border-color:#acb7d7}</style><style>nav a{display:inline-flex;align-items:center;min-block-size:24px}
+button:focus-visible,button[aria-selected=true]:focus-visible,a[aria-current]:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #000}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="mesh"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#2a3563" stroke-width="1" fill="none"><path d="M80 120L260 60L420 170L610 90L800 200L1010 110L1140 230"/><path d="M130 420L330 340L520 460L740 380L960 500L1150 410"/><path d="M60 700L240 620L460 720L690 640L900 740L1120 650"/><path d="M260 60L330 340M420 170L520 460M610 90L740 380M800 200L960 500M1010 110L1150 410M330 340L240 620M520 460L460 720M740 380L690 640"/></g><g fill="#3a4680"><circle cx="260" cy="60" r="4"/><circle cx="420" cy="170" r="4"/><circle cx="610" cy="90" r="4"/><circle cx="800" cy="200" r="4"/><circle cx="330" cy="340" r="4"/><circle cx="520" cy="460" r="4"/><circle cx="740" cy="380" r="4"/><circle cx="960" cy="500" r="4"/><circle cx="240" cy="620" r="4"/><circle cx="460" cy="720" r="4"/><circle cx="690" cy="640" r="4"/></g><circle class="beat" cx="740" cy="380" r="7" fill="#f5a524"/></svg></div>
+<div class="wrap">
+<nav aria-label="التنقل الرئيسي">
+ <a class="brand" href="#main" aria-label="الصفحة الرئيسية لـ DDLGate">
+  <svg width="38" height="42" viewBox="0 0 76 84" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f5a524"/></linearGradient></defs><path d="M38 3 69 15v26c0 21-13 34-31 40C20 75 7 62 7 41V15Z" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-linejoin="round"/><g stroke="#f5a524" stroke-width="2" opacity=".75"><path d="M38 3 69 15M38 3 7 15M7 15v26M69 15v26M7 41c0 21 13 34 31 40M69 41C69 62 56 75 38 81"/></g><g fill="#ffd27a"><circle cx="38" cy="3" r="3.4"/><circle cx="69" cy="15" r="3.4"/><circle cx="7" cy="15" r="3.4"/><circle cx="7" cy="41" r="3.4"/><circle cx="69" cy="41" r="3.4"/><circle cx="38" cy="81" r="3.4"/></g><path d="M38 28a9 9 0 0 1 9 9v4H29v-4a9 9 0 0 1 9-9Zm0 4.5a4.5 4.5 0 0 0-4.5 4.5v4h9v-4A4.5 4.5 0 0 0 38 32.5Z" fill="url(#g)"/><rect x="26" y="41" width="24" height="19" rx="4" fill="url(#g)"/><circle cx="38" cy="49" r="3" fill="#080c18"/><rect x="36.6" y="49" width="2.8" height="6.5" rx="1.4" fill="#080c18"/></svg>
+  <span><bdi lang="en">DDLGate</bdi><small>من <bdi lang="en">OmniMesh</bdi></small></span></a>
+ <div class="links"><a href="../" lang="en" hreflang="en" dir="ltr">English</a><a href="#how">كيف يعمل</a><a href="#agents">الوكلاء</a><a href="#limits">حدود الفحص</a><a class="btn" href="#install">التثبيت</a></div>
+</nav>
+<main id="main" tabindex="-1">
+<div class="hero">
+ <div>
+  <span class="eyebrow"><i class="dot"></i> فحص الترحيلات في <bdi lang="en">Laravel + PostgreSQL</bdi></span>
+  <h1>اكتشف الترحيلات التي <em>تقفل جداولك</em> قبل نشرها.</h1>
+  <p class="lead">يقرأ <bdi lang="en">DDLGate</bdi> ملفات الترحيل وينبّهك إلى الأوامر التي تمنع الكتابة أو تفرض أقفالًا قوية، ثم يقترح بدائل أكثر أمانًا. ويمكن لوكيل البرمجة إجراء الفحص عند كتابة كل ترحيل.</p>
+  <div class="cta"><a class="btn primary" href="#install">أضفه إلى وكيلك</a><a class="btn" href="#how">اطّلع على طريقة العمل</a></div>
+  <div class="stats"><div><b>15</b>قاعدة</div><div><b>1</b>سكربت</div><div><b>0</b>تبعيات إضافية</div></div>
+ </div>
+ <div class="term" dir="ltr" lang="en">
+  <div class="term-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span style="margin-inline-start:10px">Historical capture (former name): تسجيل تاريخي بالاسم السابق</span></div>
+  <pre><span class="ln l2 catch"><span class="err">ERROR LS-02</span> <span class="path">examples/unsafe/2026_01_02_000001_raw_index.php:9 [orders]</span>
+  CREATE INDEX CONCURRENTLY inside the migration transaction fails.
+<span class="fix">  Fix: Set public $withinTransaction = false; on the migration class.</span>
+</span><span class="ln l3 catch"><span class="err">ERROR LS-03</span> <span class="path">examples/unsafe/2026_01_02_000001_raw_index.php:10 [orders]</span>
+  CREATE INDEX on 'orders' without CONCURRENTLY blocks writes.
+<span class="fix">  Fix: Use CREATE INDEX CONCURRENTLY and set public $withinTransaction = false;</span>
+</span><span class="ln l4 catch warning"><span class="err">WARN LS-13</span> <span class="path">examples/unsafe/2026_01_02_000001_raw_index.php:10</span>
+  This migration takes a strong lock but never sets lock_timeout.
+<span class="fix">  Fix: Run SET LOCAL lock_timeout = '5s' first so the migration fails fast instead of queueing.</span>
+</span><span class="ln l5 catch"><span class="err">ERROR LS-07</span> <span class="path">examples/unsafe/2026_01_02_000001_raw_index.php:11 [orders]</span>
+  SET NOT NULL on 'orders' scans the table under ACCESS EXCLUSIVE.
+<span class="fix">  Fix: ADD CONSTRAINT ... CHECK (col IS NOT NULL) NOT VALID; VALIDATE CONSTRAINT; then SET NOT NULL.</span>
+</span><span class="ln l6 path">ddlgate: 1 file(s) scanned, 3 error(s), 1 warning(s)</span></pre>
+ </div>
+</div>
+<section id="how">
+ <h2>الفحص في ثلاث خطوات</h2>
+ <p class="sub">يتألف <bdi lang="en">DDLGate</bdi> من سكربت واحد يستخدم مكتبة <bdi lang="en">Python</bdi> القياسية. وتوضح تعليمات الـ <bdi lang="en">Skill</bdi> لوكيلك متى يجري الفحص وكيف يقرأ نتائجه.</p>
+ <div class="grid3">
+  <div class="card"><div class="n">1</div><h3>اكتب الترحيل</h3><p>يكتب وكيلك ترحيل <bdi lang="en">Laravel</bdi> أو ملف <bdi lang="en">SQL</bdi> لـ <bdi lang="en">PostgreSQL</bdi>، أو يعدّله كالمعتاد.</p></div>
+  <div class="card"><div class="n">2</div><h3>شغّل الفحص</h3><p>يفحص الوكيل الملفات المعدّلة باستخدام <bdi lang="en">DDLGate</bdi>. وتبيّن كل نتيجة القاعدة المعنية والملف والسطر والجدول عند تحديده.</p></div>
+  <div class="card"><div class="n">3</div><h3>طبّق البديل الأكثر أمانًا</h3><p>تتضمن كل نتيجة اقتراحًا عمليًا، ليتمكن الوكيل من تعديل الأمر وإعادة الفحص.</p></div>
+ </div>
+</section>
+<section id="agents">
+ <h2>مهارة واحدة للوكلاء الذين تستخدمهم</h2>
+ <p class="sub">يتضمن المشروع مجلدات خاصة بالأدوات وإرشادات تثبيت في ملف <bdi lang="en">README</bdi>. ولا يزال التثبيت والاكتشاف داخل الوكلاء غير متحقق منهما.</p>
+ <div class="agents"><span class="chip" dir="ltr" lang="en">Claude Code</span><span class="chip" dir="ltr" lang="en">Codex</span><span class="chip" dir="ltr" lang="en">Gemini CLI</span><span class="chip" dir="ltr" lang="en">OpenCode</span><span class="chip" dir="ltr" lang="en">GitHub Copilot</span><span class="chip" dir="ltr" lang="en">Cursor</span><span class="chip" dir="ltr" lang="en">Antigravity</span></div>
+</section>
+<section id="install">
+ <h2>التثبيت</h2>
+ <p class="sub">ترد التفاصيل في ملف <bdi lang="en">README</bdi>. الرمز <bdi dir="ltr" lang="en"><code>QidarSarhan</code></bdi> عنصر نائب لاسم مالك المستودع.</p>
+ <div class="tabs" role="tablist" aria-label="خطوات التثبيت حسب الوكيل">
+  <button type="button" role="tab" id="tab-t1" aria-controls="t1" data-t="t1" aria-selected="true" tabindex="0" dir="ltr" lang="en">Claude Code</button>
+  <button type="button" role="tab" id="tab-t2" aria-controls="t2" data-t="t2" aria-selected="false" tabindex="-1" dir="ltr" lang="en">Codex</button>
+  <button type="button" role="tab" id="tab-t3" aria-controls="t3" data-t="t3" aria-selected="false" tabindex="-1" dir="ltr" lang="en">Gemini CLI</button>
+  <button type="button" role="tab" id="tab-t4" aria-controls="t4" data-t="t4" aria-selected="false" tabindex="-1" dir="ltr" lang="en">OpenCode</button>
+  <button type="button" role="tab" id="tab-t5" aria-controls="t5" data-t="t5" aria-selected="false" tabindex="-1" dir="ltr" lang="en">GitHub Copilot</button>
+  <button type="button" role="tab" id="tab-t6" aria-controls="t6" data-t="t6" aria-selected="false" tabindex="-1" dir="ltr" lang="en">Cursor</button>
+  <button type="button" role="tab" id="tab-t7" aria-controls="t7" data-t="t7" aria-selected="false" tabindex="-1" dir="ltr" lang="en">Antigravity</button>
+ </div>
+ <div class="pane" role="tabpanel" id="t1" aria-labelledby="tab-t1" tabindex="0"><pre dir="ltr" lang="en"><code>/plugin marketplace add QidarSarhan/ddlgate
+/plugin install ddlgate@ddlgate</code></pre></div>
+ <div class="pane" role="tabpanel" id="t2" aria-labelledby="tab-t2" tabindex="0" hidden><p>فكّ ضغط الحزمة في أحد مساري المهارات التاليين.</p><pre dir="ltr" lang="en"><code>ddlgate-skill.zip
+.agents/skills/
+~/.agents/skills/</code></pre></div>
+ <div class="pane" role="tabpanel" id="t3" aria-labelledby="tab-t3" tabindex="0" hidden><pre dir="ltr" lang="en"><code>gemini extensions install https://github.com/QidarSarhan/ddlgate</code></pre></div>
+ <div class="pane" role="tabpanel" id="t4" aria-labelledby="tab-t4" tabindex="0" hidden><p>فكّ ضغط الحزمة في مجلد المهارات.</p><pre dir="ltr" lang="en"><code>ddlgate-skill.zip
+.opencode/skills/</code></pre></div>
+ <div class="pane" role="tabpanel" id="t5" aria-labelledby="tab-t5" tabindex="0" hidden><p>فكّ ضغط الحزمة في أحد مساري المهارات التاليين.</p><pre dir="ltr" lang="en"><code>ddlgate-skill.zip
+.github/skills/
+~/.copilot/skills/</code></pre></div>
+ <div class="pane" role="tabpanel" id="t6" aria-labelledby="tab-t6" tabindex="0" hidden><p>انسخ مجلد المهارة إلى المسار التالي.</p><pre dir="ltr" lang="en"><code>.cursor/skills/ddlgate/</code></pre></div>
+ <div class="pane" role="tabpanel" id="t7" aria-labelledby="tab-t7" tabindex="0" hidden><p>انسخ مجلد المهارة إلى أحد المسارين التاليين.</p><pre dir="ltr" lang="en"><code>.agents/skills/ddlgate/
+~/.gemini/config/skills/ddlgate/</code></pre></div>
+ <script>(function(){var bs=[].slice.call(document.querySelectorAll('.tabs button'));
+function sel(b,f){bs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});document.querySelectorAll('.pane').forEach(function(p){p.hidden=p.id!==b.dataset.t});if(f)b.focus()}
+bs.forEach(function(b,i){
+b.addEventListener('click',function(){sel(b)});
+b.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowLeft')n=bs[(i+1)%bs.length];else if(k==='ArrowRight')n=bs[(i+bs.length-1)%bs.length];else if(k==='Home')n=bs[0];else if(k==='End')n=bs[bs.length-1];if(n){e.preventDefault();sel(n,true)}})});
+sel(bs[0])})()</script>
+</section>
+<section id="evidence">
+ <h2>أدلة الفحص</h2>
+ <div class="grid3">
+  <div class="card"><h3>مثال على المخرجات</h3><p>تعرض الطرفية أعلاه المخرجات الفعلية لفحص المثال غير الآمن المرفق.</p></div>
+  <div class="card"><h3>الاختبارات</h3><p>يتضمن المشروع اختبارات وحدات تتحقق من القواعد وتعمل باستخدام مكتبة <bdi lang="en">Python</bdi> القياسية.</p></div>
+  <div class="card"><h3>درجات التوثيق</h3><p>توضح مراجع القواعد درجة توثيق سلوك الأقفال في <bdi lang="en">PostgreSQL</bdi> باستخدام الوسوم <bdi class="evidence-labels" dir="ltr" lang="en">DOCUMENTED / PARTIAL / UNVERIFIED</bdi>.</p></div>
+ </div>
+</section>
+<section id="limits">
+ <h2>حدود الفحص</h2>
+ <div class="limits"><ul>
+  <li>قد يحدث انقطاع حتى إن لم يُظهر الفحص أي نتائج. يقرأ الفحص نص الأوامر دون قياس حجم الجداول أو حمل قاعدة البيانات الفعلي.</li>
+  <li>يعمل الفحص دون الاتصال بقاعدة البيانات أو تنفيذ الترحيلات.</li>
+  <li>قد يتجاوز الفحص أسماء الجداول الديناميكية وبعض صيغ الاستدعاء، وكذلك أوامر <bdi lang="en">SQL</bdi> الموجودة في متغيرات أو ملفات خارجية أو أوامر تُبنى بضمّ سلاسل نصية.</li>
+ </ul></div>
+</section>
+
+<section data-link-section="contribute" lang="en" dir="ltr" hidden>
+<h2>Contribute</h2>
+<ul>
+<li data-option="repo" hidden><a>Star on GitHub</a></li>
+<li data-option="issues" hidden><a>Report an issue</a></li>
+<li data-option="discussions" hidden><a>Discussions</a></li>
+<li data-option="good_first" hidden><a>Good first issues</a></li>
+</ul>
+</section>
+<section data-link-section="support" lang="en" dir="ltr" hidden>
+<h2>Support</h2>
+<p>Support is voluntary. It does not buy features or priority, and there are no guarantees.</p>
+<ul>
+<li data-option="sponsors_github" hidden><a>GitHub Sponsors</a></li>
+<li data-option="open_collective" hidden><a>Open Collective</a></li>
+<li data-option="kofi" hidden><a>Ko-fi</a></li>
+<li data-option="paypal" hidden><a>PayPal</a></li>
+<li data-option="support_page" hidden><a>Support options</a></li>
+</ul>
+</section>
+</main>
+<footer><span><bdi lang="en">DDLGate</bdi> مشروع ضمن منظومة <bdi lang="en">OmniMesh</bdi>. مرخّص بموجب <bdi dir="ltr" lang="en">Apache-2.0</bdi>، والإصدار بانتظار الموافقة النهائية.</span><span>وسوم الأدلة المعتمدة هي <bdi dir="ltr" lang="en">DOCUMENTED / PARTIAL / UNVERIFIED</bdi>.</span></footer>
+</div>
+</body>
+</html>
