@@ -2,7 +2,7 @@
 
 **فاحص لمخاطر الأقفال في ترحيلات (migrations) Laravel وPostgreSQL، ينفذه وكيل البرمجة قبل النشر.** يرصد بناء فهارس يمنع الكتابة، وأعمدة NOT NULL على جداول حية، وإعادة كتابة الجدول، والقيود الخطرة، وإعادة التسمية والحذف، ويقترح أنماطًا أكثر أمانًا للصيغ النصية المدعومة. تشمل النصيحة المرتبطة بالإصدار فهارس Laravel والقيم الافتراضية قبل PostgreSQL 11، وقيود <code dir="ltr">CHECK</code> التي تُثبت عدم وجود قيم <code dir="ltr">NULL</code> بدءًا من PostgreSQL 12.
 
-[English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md)
+[English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md) · [الموقع](https://QidarSarhan.github.io/ddlgate/) · [الموقع بالعربية](https://QidarSarhan.github.io/ddlgate/ar/) · [![skills.sh](https://skills.sh/b/QidarSarhan/ddlgate)](https://skills.sh/QidarSarhan/ddlgate)
 
 للإبلاغ عن مشكلة، افتح بلاغًا (issue).
 
@@ -141,7 +141,7 @@ python3 -I skills/ddlgate/scripts/ddlgate.py check examples/unsafe/2026_01_02_00
 | GitHub Copilot (CLI, cloud agent, VS Code agent mode) | unzip `ddlgate-skill.zip` into `.github/skills/` or `~/.copilot/skills/` |
 | Google Antigravity (IDE, app, CLI) | copy the skill to `.agents/skills/ddlgate/` or `~/.gemini/config/skills/ddlgate/` |
 | Cursor | copy the skill to `.cursor/skills/ddlgate/`; documented-format install, live install unverified until publication (see `vendors/cursor/INSTALL.md`) |
-| skills CLI | `npx skills add QidarSarhan/ddlgate --skill ddlgate` |
+| skills CLI | `npx skills add QidarSarhan/ddlgate` |
 | Tools that read only AGENTS.md | copy the skill to `.agents/skills/ddlgate/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md` |
 | ChatGPT / Gemini / other web chats | paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back |
 

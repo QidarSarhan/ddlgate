@@ -2,7 +2,7 @@
 
 **فاحص لمخاطر الأقفال في ترحيلات (migrations) Laravel وPostgreSQL، ينفذه وكيل البرمجة قبل النشر.** يرصد بناء فهارس يمنع الكتابة، وأعمدة NOT NULL على جداول حية، وإعادة كتابة الجدول، والقيود الخطرة، وإعادة التسمية والحذف، ويقترح أنماطًا أكثر أمانًا للصيغ النصية المدعومة. تشمل النصيحة المرتبطة بالإصدار فهارس Laravel والقيم الافتراضية قبل PostgreSQL 11، وقيود <code dir="ltr">CHECK</code> التي تُثبت عدم وجود قيم <code dir="ltr">NULL</code> بدءًا من PostgreSQL 12.
 
-[English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md)
+[English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md) · [الموقع](https://QidarSarhan.github.io/ddlgate/) · [الموقع بالعربية](https://QidarSarhan.github.io/ddlgate/ar/) · [![skills.sh](https://skills.sh/b/QidarSarhan/ddlgate)](https://skills.sh/QidarSarhan/ddlgate)
 
 للإبلاغ عن مشكلة، افتح بلاغًا (issue).
 

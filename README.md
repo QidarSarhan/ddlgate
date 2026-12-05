@@ -2,7 +2,7 @@
 
 **A lock-risk check for Laravel and PostgreSQL migrations, run by your coding agent before the deploy.** It spots index builds that block writes, NOT NULL columns on live tables, rewrites, risky constraints, renames and drops, and suggests safer patterns for supported text forms. Version-specific advice covers Laravel indexes, pre-PostgreSQL 11 defaults and proving CHECK constraints from PostgreSQL 12.
 
-[العربية](README.ar.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[العربية](README.ar.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Website](https://QidarSarhan.github.io/ddlgate/) · [Arabic site](https://QidarSarhan.github.io/ddlgate/ar/) · [![skills.sh](https://skills.sh/b/QidarSarhan/ddlgate)](https://skills.sh/QidarSarhan/ddlgate)
 
 ![DDLGate at a glance](docs/at-a-glance.svg)
 
@@ -136,7 +136,7 @@ Every tool has its own ready-to-copy folder with step-by-step instructions in [`
 | GitHub Copilot (CLI, cloud agent, VS Code agent mode) | unzip `ddlgate-skill.zip` into `.github/skills/` or `~/.copilot/skills/` |
 | Google Antigravity (IDE, app, CLI) | copy the skill to `.agents/skills/ddlgate/` or `~/.gemini/config/skills/ddlgate/` |
 | Cursor | copy the skill to `.cursor/skills/ddlgate/`; documented-format install, live install unverified until publication (see `vendors/cursor/INSTALL.md`) |
-| skills CLI | `npx skills add QidarSarhan/ddlgate --skill ddlgate` |
+| skills CLI | `npx skills add QidarSarhan/ddlgate` |
 | Tools that read only AGENTS.md | copy the skill to `.agents/skills/ddlgate/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md` |
 | ChatGPT / Gemini / other web chats | paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back |
 
