@@ -1,0 +1,13 @@
+ERROR LS-02 examples/unsafe/2026_01_02_000001_raw_index.php:9 [orders]
+  CREATE INDEX CONCURRENTLY inside the migration transaction fails.
+  Fix: Set public $withinTransaction = false; on the migration class.
+ERROR LS-03 examples/unsafe/2026_01_02_000001_raw_index.php:10 [orders]
+  CREATE INDEX on 'orders' without CONCURRENTLY blocks writes.
+  Fix: Use CREATE INDEX CONCURRENTLY and set public $withinTransaction = false;
+WARN LS-13 examples/unsafe/2026_01_02_000001_raw_index.php:10
+  This migration takes a strong lock but never sets lock_timeout.
+  Fix: Run SET LOCAL lock_timeout = '5s' first so the migration fails fast instead of queueing.
+ERROR LS-07 examples/unsafe/2026_01_02_000001_raw_index.php:11 [orders]
+  SET NOT NULL on 'orders' scans the table under ACCESS EXCLUSIVE.
+  Fix: ADD CONSTRAINT ... CHECK (col IS NOT NULL) NOT VALID; VALIDATE CONSTRAINT; then SET NOT NULL.
+ddlgate: 1 file(s) scanned, 3 error(s), 1 warning(s)

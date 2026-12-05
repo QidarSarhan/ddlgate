@@ -1,0 +1,135 @@
+{
+    "name":  "ddlgate",
+    "display_name":  "DDLGate",
+    "short_description":  "Lock-risk linter for Laravel and PostgreSQL migrations",
+    "default_prompt":  "Use $ddlgate to check this Laravel migration for risky locks.",
+    "allow_implicit_invocation":  true,
+    "keywords":  [
+                     "laravel",
+                     "postgresql",
+                     "migrations",
+                     "zero-downtime",
+                     "database",
+                     "locks",
+                     "schema",
+                     "linter"
+                 ],
+    "repo":  "QidarSarhan/ddlgate",
+    "facts":  {
+                  "scripts":  {
+                                  "value":  1,
+                                  "label":  "standard-library script"
+                              },
+                  "rules":  {
+                                "value":  15,
+                                "label":  "rules"
+                            },
+                  "dependencies":  {
+                                       "value":  0,
+                                       "label":  "runtime dependencies"
+                                   }
+              },
+    "pipeline":  [
+                     {
+                         "title":  "Read migrations",
+                         "detail":  "Laravel PHP and plain SQL files, as text. No PHP, no database."
+                     },
+                     {
+                         "title":  "Match lock risks",
+                         "detail":  "Index builds, NOT NULL, rewrites, constraints, renames and drops in supported text forms."
+                     },
+                     {
+                         "title":  "Fit your versions",
+                         "detail":  "Version advice is limited to Laravel index syntax, older PostgreSQL defaults and proving CHECK constraints; check output does not suggest the newer NOT NULL ... NOT VALID alternative; the rule's `explain` text mentions it."
+                     },
+                     {
+                         "title":  "Explain the fix",
+                         "detail":  "Every finding names a safer pattern; waivers need a reason."
+                     }
+                 ],
+    "limits":  [
+                   "Laravel index advice uses 12.23 as the -\u003eonline() threshold; --laravel-version 12.23 is a supported override. Sources: skills/ddlgate/scripts/ddlgate.py (online_hint), tests/test_ddlgate.py (Indexes.test_laravel_version_changes_advice), skills/ddlgate/references/patterns.md. Version advice covers Laravel indexes, pre-PG11 defaults and PG12+ proving CHECK constraints; PG18 does not change the NOT NULL suggestion in check output; `explain LS-07` mentions the PG18 option. PostgreSQL defaults to 15.",
+                   "Existing historical evidence in skills/ddlgate/references/limits.md records tests on Python 3.11, 3.12 and 3.13; this is not a fresh verification. Python 3.8, Windows and macOS execution and agent installation/discovery remain unverified.",
+                   "Heuristics can silently skip dynamic tables, loops, named Schema arguments, macros, callback arrays, and SQL in variables, external files or concatenated strings.",
+                   "It cannot know how big or busy a table is. Use small_tables in the config to skip size-dependent rules. A clean run is not proof of zero downtime; rehearse on production-sized data. No migrations are executed and actual locks are not measured."
+               ],
+    "story":  {
+                  "problem":  "A migration that passes on your laptop can freeze a busy production table, and every request queues behind one blocked statement.",
+                  "gap":  "Laravel makes schema changes easy to write. The lock each change takes is invisible until the deploy goes wrong.",
+                  "solution":  "ddlgate gives your agent 1 standard-library script with 15 rules covering locks, compatibility, data risks and waiver hygiene, each with a suggested fix.",
+                  "value":  [
+                                {
+                                    "title":  "Risk found before deploy",
+                                    "detail":  "Index builds, NOT NULL adds and table rewrites are flagged in supported text forms during review."
+                                },
+                                {
+                                    "title":  "Advice fits your versions",
+                                    "detail":  "Version advice is limited to Laravel index syntax, older PostgreSQL defaults and proving CHECK constraints; check output does not suggest the newer NOT NULL ... NOT VALID alternative; the rule's `explain` text mentions it."
+                                },
+                                {
+                                    "title":  "Understand remaining warnings",
+                                    "detail":  "Nullable columns and constant defaults on modern PostgreSQL avoid column-add errors, but a warning can remain without lock_timeout. Waivers need a reason."
+                                }
+                            ],
+                  "motivation":  "Boring deploys are a feature. Make every migration one."
+              },
+    "story_ar":  {
+                     "problem":  "قد ينجح ترحيل (migration) على جهازك ثم يجمّد جدولًا كثير الاستخدام في بيئة الإنتاج، فتنتظر كل الطلبات انتهاء أمر واحد معلّق.",
+                     "gap":  "يسهّل Laravel كتابة تغييرات المخطط، لكن القفل الذي يكتسبه كل تغيير لا يتضح إلا عند تعثّر النشر.",
+                     "solution":  "يوفر ddlgate لوكيلك سكربتًا واحدًا يعتمد على المكتبة القياسية ويضم 15 قاعدة لفحص الأقفال والتوافق ومخاطر البيانات وصحة الإعفاءات، مع حل مقترح لكل قاعدة.",
+                     "value":  [
+                                   {
+                                       "title":  "الخطر يظهر قبل النشر",
+                                       "detail":  "يرصد الفحص عند المراجعة عمليات إنشاء الفهارس وإضافة NOT NULL وإعادة كتابة الجدول في الصيغ النصية المدعومة."
+                                   },
+                                   {
+                                       "title":  "النصيحة تناسب إصدارك",
+                                       "detail":  "تقتصر التوصيات المرتبطة بالإصدار على صيغة فهارس Laravel والقيم الافتراضية في إصدارات PostgreSQL الأقدم وقيود CHECK المثبتة. ولا يقترح الفحص البديل الأحدث لـ NOT NULL."
+                                   },
+                                   {
+                                       "title":  "افهم التحذيرات المتبقية",
+                                       "detail":  "يمكن تفادي أخطاء إضافة الأعمدة باستخدام أعمدة تقبل NULL أو قيم افتراضية ثابتة في إصدارات PostgreSQL الحديثة. وقد يظل تحذير مهلة القفل قائمًا. ويلزم ذكر سبب لكل إعفاء."
+                                   }
+                               ],
+                     "motivation":  "النشر الممل ميزة. اجعل كل ترحيل كذلك."
+                 },
+    "brand":  {
+                  "background":  "#080c18",
+                  "surface":  "#131a30",
+                  "primary":  "#f5a524",
+                  "text":  "#e8ecf8",
+                  "muted":  "#9aa6c6",
+                  "on_primary":  "#1a1100",
+                  "accent":  "#f59e0b",
+                  "family_line":  false
+              },
+    "site":  {
+                 "en":  {
+                            "language":  "العربية",
+                            "install":  "Install",
+                            "evidence":  "Evidence",
+                            "limits":  "Known limits",
+                            "security":  "Security",
+                            "demo":  "Recorded capture",
+                            "endorsement":  "by OmniMesh"
+                        },
+                 "ar":  {
+                            "language":  "English",
+                            "install":  "التثبيت",
+                            "evidence":  "الأدلة",
+                            "limits":  "الحدود المعروفة",
+                            "security":  "الأمان",
+                            "demo":  "التسجيل",
+                            "endorsement":  "من OmniMesh"
+                        },
+                 "evidence":  [
+                                  "skills/ddlgate/references/limits.md",
+                                  "skills/ddlgate/references/patterns.md"
+                              ],
+                 "security_source":  "SECURITY.md",
+                 "allowed_external_urls":  [
+                                               "https://github.com/QidarSarhan/ddlgate",
+                                               "https://laravel.com/docs/12.x/migrations"
+                                           ]
+             }
+}

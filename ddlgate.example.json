@@ -1,0 +1,6 @@
+{
+  "pg_version": 15,
+  "laravel_version": "11.0",
+  "small_tables": ["settings", "countries"],
+  "ignore": []
+}

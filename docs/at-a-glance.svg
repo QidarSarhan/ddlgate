@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1089" width="1280" height="1089" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">DDLGate at a glance</title>
+<desc id="d">Lock-risk linter for Laravel and PostgreSQL migrations. Numbers: 1 standard-library script; 15 rules; 0 runtime dependencies.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="1089" fill="#080c18"/>
+<text x="60" y="84" font-size="52" font-weight="800" fill="#e8ecf8" text-anchor="start">DDLGate</text>
+<text x="60" y="126" font-size="24" font-weight="400" fill="#9aa6c6" text-anchor="start">Lock-risk linter for Laravel and PostgreSQL migrations</text>
+<rect x="60" y="160" width="373" height="136" rx="12" fill="#131a30" stroke="#131a30" stroke-width="1.5"/>
+<text x="84" y="232" font-size="60" font-weight="800" fill="#f5a524" text-anchor="start">1</text>
+<text x="84" y="262" font-size="16.5" font-weight="500" fill="#9aa6c6" text-anchor="start">standard-library script</text>
+<rect x="453" y="160" width="373" height="136" rx="12" fill="#131a30" stroke="#131a30" stroke-width="1.5"/>
+<text x="477" y="232" font-size="60" font-weight="800" fill="#f5a524" text-anchor="start">15</text>
+<text x="477" y="262" font-size="16.5" font-weight="500" fill="#9aa6c6" text-anchor="start">rules</text>
+<rect x="847" y="160" width="373" height="136" rx="12" fill="#131a30" stroke="#131a30" stroke-width="1.5"/>
+<text x="871" y="232" font-size="60" font-weight="800" fill="#f5a524" text-anchor="start">0</text>
+<text x="871" y="262" font-size="16.5" font-weight="500" fill="#9aa6c6" text-anchor="start">runtime dependencies</text>
+<text x="60" y="348" font-size="24" font-weight="700" fill="#e8ecf8" text-anchor="start">How it works</text>
+<rect x="60" y="370" width="276" height="278" rx="12" fill="#131a30" stroke="#131a30" stroke-width="1.5"/>
+<circle cx="88" cy="402" r="15" fill="#f5a524"/>
+<text x="88" y="408" font-size="16" font-weight="700" fill="#1a1100" text-anchor="middle">1</text>
+<text x="112" y="408" font-size="18.5" font-weight="700" fill="#e8ecf8" text-anchor="start">Read migrations</text>
+<text x="80" y="454" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">Laravel PHP and plain SQL</text>
+<text x="80" y="474" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">files, as text. No PHP, no</text>
+<text x="80" y="494" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">database.</text>
+<rect x="354" y="370" width="276" height="278" rx="12" fill="#131a30" stroke="#131a30" stroke-width="1.5"/>
+<circle cx="382" cy="402" r="15" fill="#f5a524"/>
+<text x="382" y="408" font-size="16" font-weight="700" fill="#1a1100" text-anchor="middle">2</text>
+<text x="406" y="408" font-size="18.5" font-weight="700" fill="#e8ecf8" text-anchor="start">Match lock risks</text>
+<text x="374" y="454" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">Index builds, NOT NULL,</text>
+<text x="374" y="474" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">rewrites, constraints,</text>
+<text x="374" y="494" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">renames and drops in</text>
+<text x="374" y="515" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">supported text forms.</text>
+<rect x="649" y="370" width="276" height="278" rx="12" fill="#131a30" stroke="#131a30" stroke-width="1.5"/>
+<circle cx="677" cy="402" r="15" fill="#f5a524"/>
+<text x="677" y="408" font-size="16" font-weight="700" fill="#1a1100" text-anchor="middle">3</text>
+<text x="701" y="408" font-size="18.5" font-weight="700" fill="#e8ecf8" text-anchor="start">Fit your versions</text>
+<text x="669" y="454" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">Version advice is limited to</text>
+<text x="669" y="474" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">Laravel index syntax, older</text>
+<text x="669" y="494" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">PostgreSQL defaults and</text>
+<text x="669" y="515" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">proving CHECK constraints;</text>
+<text x="669" y="535" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">check output does not</text>
+<text x="669" y="555" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">suggest the newer NOT NULL</text>
+<text x="669" y="576" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">... NOT VALID alternative;</text>
+<text x="669" y="596" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">the rule's `explain` text</text>
+<text x="669" y="616" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">mentions it.</text>
+<rect x="944" y="370" width="276" height="278" rx="12" fill="#131a30" stroke="#131a30" stroke-width="1.5"/>
+<circle cx="972" cy="402" r="15" fill="#f5a524"/>
+<text x="972" y="408" font-size="16" font-weight="700" fill="#1a1100" text-anchor="middle">4</text>
+<text x="996" y="408" font-size="18.5" font-weight="700" fill="#e8ecf8" text-anchor="start">Explain the fix</text>
+<text x="964" y="454" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">Every finding names a safer</text>
+<text x="964" y="474" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">pattern; waivers need a</text>
+<text x="964" y="494" font-size="15" font-weight="400" fill="#9aa6c6" text-anchor="start">reason.</text>
+<text x="60" y="698" font-size="22" font-weight="700" fill="#e8ecf8" text-anchor="start">What it does not do</text>
+<text x="84" y="730" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">Laravel index advice uses 12.23 as the -&gt;online() threshold; --laravel-version 12.23 is a supported override.</text>
+<text x="84" y="752" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">Version advice covers Laravel indexes, pre-PG11 defaults and PG12+ proving CHECK constraints; PG18 does not</text>
+<text x="84" y="773" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">change the NOT NULL suggestion in check output; `explain LS-07` mentions the PG18 option. PostgreSQL defaults to</text>
+<text x="84" y="795" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">15.</text>
+<circle cx="68" cy="725" r="4" fill="#f5a524"/>
+<text x="84" y="822" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">Recorded tests on Python 3.11, 3.12 and 3.13; this is not a fresh verification. Python 3.8, Windows and macOS</text>
+<text x="84" y="844" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">execution and agent installation/discovery remain unverified.</text>
+<circle cx="68" cy="817" r="4" fill="#f5a524"/>
+<text x="84" y="872" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">Heuristics can silently skip dynamic tables, loops, named Schema arguments, macros, callback arrays, and SQL in</text>
+<text x="84" y="893" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">variables, external files or concatenated strings.</text>
+<circle cx="68" cy="867" r="4" fill="#f5a524"/>
+<text x="84" y="921" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">It cannot know how big or busy a table is. Use small_tables in the config to skip size-dependent rules. A clean</text>
+<text x="84" y="942" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">run is not proof of zero downtime; rehearse on production-sized data. No migrations are executed and actual</text>
+<text x="84" y="964" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">locks are not measured.</text>
+<circle cx="68" cy="916" r="4" fill="#f5a524"/>
+<text x="60" y="1024" font-size="13" font-weight="400" fill="#9aa6c6" text-anchor="start">Works with: Cursor · Claude.ai · Claude Code · ChatGPT · OpenAI Codex · Gemini · Gemini</text>
+<text x="60" y="1042" font-size="13" font-weight="400" fill="#9aa6c6" text-anchor="start">CLI · OpenCode · GitHub Copilot · skills CLI · Google Antigravity</text>
+<text x="60" y="1065" font-size="13" font-weight="600" fill="#e8ecf8" text-anchor="start">Apache-2.0 · Python 3.8+ · standard library only</text>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "name": "ddlgate",
+  "description": "DDLGate: Lock-risk linter for Laravel and PostgreSQL migrations",
+  "owner": {
+    "name": "Qidar Sarhan"
+  },
+  "plugins": [
+    {
+      "name": "ddlgate",
+      "source": "./",
+      "description": "Lock-risk linter for Laravel and PostgreSQL migrations"
+    }
+  ]
+}

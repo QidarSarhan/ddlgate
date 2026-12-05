@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" width="1280" height="670" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">DDLGate: from problem to value</title>
+<desc id="d">A migration that passes on your laptop can freeze a busy production table, and every request queues behind one blocked statement. Laravel makes schema changes easy to write. The lock each change takes is invisible until the deploy goes wrong. ddlgate gives your agent 1 standard-library script with 15 rules covering locks, compatibility, data risks and waiver hygiene, each with a suggested fix.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="670" fill="#ffffff"/>
+<text x="60" y="84" font-size="48" font-weight="800" fill="#0f172a" text-anchor="start">DDLGate</text>
+<text x="60" y="124" font-size="22" font-weight="400" fill="#475569" text-anchor="start">Lock-risk linter for Laravel and PostgreSQL migrations</text>
+<rect x="60" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="60" y="160" width="275" height="8" rx="4" fill="#b91c1c"/>
+<text x="82" y="206" font-size="24" font-weight="800" fill="#b91c1c" text-anchor="start">1. The problem</text>
+<text x="82" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">A migration that passes</text>
+<text x="82" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">on your laptop can</text>
+<text x="82" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">freeze a busy production</text>
+<text x="82" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">table, and every request</text>
+<text x="82" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">queues behind one</text>
+<text x="82" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">blocked statement.</text>
+<rect x="355" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="355" y="160" width="275" height="8" rx="4" fill="#b45309"/>
+<text x="377" y="206" font-size="24" font-weight="800" fill="#b45309" text-anchor="start">2. The gap</text>
+<text x="377" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">Laravel makes schema</text>
+<text x="377" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">changes easy to write.</text>
+<text x="377" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">The lock each change</text>
+<text x="377" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">takes is invisible until</text>
+<text x="377" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">the deploy goes wrong.</text>
+<rect x="650" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="650" y="160" width="275" height="8" rx="4" fill="#1d4ed8"/>
+<text x="672" y="206" font-size="24" font-weight="800" fill="#1d4ed8" text-anchor="start">3. The solution</text>
+<text x="672" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">ddlgate gives your agent</text>
+<text x="672" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">1 standard-library</text>
+<text x="672" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">script with 15 rules</text>
+<text x="672" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">covering locks,</text>
+<text x="672" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">compatibility, data</text>
+<text x="672" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">risks and waiver</text>
+<text x="672" y="392" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">hygiene, each with a</text>
+<text x="672" y="417" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">suggested fix.</text>
+<rect x="945" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="945" y="160" width="275" height="8" rx="4" fill="#0b6e4f"/>
+<text x="967" y="206" font-size="24" font-weight="800" fill="#0b6e4f" text-anchor="start">4. The value</text>
+<text x="967" y="244" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Risk found before deploy</text>
+<text x="967" y="269" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Index builds, NOT NULL adds</text>
+<text x="967" y="289" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">and table rewrites are</text>
+<text x="967" y="310" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">flagged in supported text</text>
+<text x="967" y="330" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">forms during review.</text>
+<text x="967" y="364" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Advice fits your versions</text>
+<text x="967" y="389" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Version advice is limited to</text>
+<text x="967" y="409" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Laravel index syntax, older</text>
+<text x="967" y="430" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">PostgreSQL defaults and</text>
+<text x="967" y="450" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">proving CHECK constraints;</text>
+<text x="967" y="470" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">check output does not</text>
+<text x="967" y="491" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">suggest the newer NOT NULL</text>
+<text x="967" y="511" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">... NOT VALID alternative;</text>
+<text x="967" y="531" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">the rule's `explain` text</text>
+<text x="967" y="552" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">mentions it.</text>
+<text x="967" y="586" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Understand remaining</text>
+<text x="967" y="609" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">warnings</text>
+<text x="967" y="634" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Nullable columns and</text>
+<text x="967" y="654" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">constant defaults on modern</text>
+<text x="967" y="674" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">PostgreSQL avoid column-add</text>
+<text x="967" y="695" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">errors, but a warning can</text>
+<text x="967" y="715" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">remain without lock_timeout.</text>
+<text x="967" y="735" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Waivers need a reason.</text>
+<rect x="60" y="566" width="1160" height="72" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="0"/>
+<text x="90" y="610" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Boring deploys are a feature. Make every migration one.</text>
+</svg>
