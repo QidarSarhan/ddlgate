@@ -923,7 +923,7 @@ def gen_install_block(src, lang="en"):
         ("GitHub Copilot (CLI, cloud agent, VS Code agent mode)", "unzip `%s-skill.zip` into `.github/skills/` or `~/.copilot/skills/`" % n),
         ("Google Antigravity (IDE, app, CLI)", "copy the skill to `.agents/skills/%s/` or `~/.gemini/config/skills/%s/`" % (n, n)),
         ("Cursor", "copy the skill to `.cursor/skills/%s/`; documented-format install, live install unverified until publication (see `vendors/cursor/INSTALL.md`)" % n),
-        ("skills CLI", "`npx skills add %s --skill %s`" % (repo, n)),
+        ("skills CLI", "`npx skills add %s`" % repo),
         ("Tools that read only AGENTS.md", "copy the skill to `.agents/skills/%s/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md`" % n),
         ("ChatGPT / Gemini / other web chats", "paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back"),
     ]
