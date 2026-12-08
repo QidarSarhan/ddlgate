@@ -140,7 +140,7 @@ python3 -I skills/ddlgate/scripts/ddlgate.py check examples/unsafe/2026_01_02_00
 | OpenCode | unzip `ddlgate-skill.zip` into `.opencode/skills/` (it also reads `.claude/skills/` and `.agents/skills/`) |
 | GitHub Copilot (CLI, cloud agent, VS Code agent mode) | unzip `ddlgate-skill.zip` into `.github/skills/` or `~/.copilot/skills/` |
 | Google Antigravity (IDE, app, CLI) | copy the skill to `.agents/skills/ddlgate/` or `~/.gemini/config/skills/ddlgate/` |
-| Cursor | copy the skill to `.cursor/skills/ddlgate/`; documented-format install, live install unverified until publication (see `vendors/cursor/INSTALL.md`) |
+| Cursor | copy the skill to `.cursor/skills/ddlgate/`; documented-format install, live install not yet verified in a live agent session (see `vendors/cursor/INSTALL.md`) |
 | skills CLI | `npx skills add QidarSarhan/ddlgate` |
 | Tools that read only AGENTS.md | copy the skill to `.agents/skills/ddlgate/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md` |
 | ChatGPT / Gemini / other web chats | paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back |

@@ -17,7 +17,7 @@ class SiteSourcesTest(unittest.TestCase):
         text = build._vendor_install_md(src, vendor)
         self.assertIn("# DDLGate with Cursor", text)
         self.assertIn("1. Copy `ddlgate` to `.cursor/skills/ddlgate`", text)
-        self.assertIn("live install unverified until publication", text)
+        self.assertIn("live install not yet verified in a live agent session", text)
         self.assertIn("have not been verified", text)
         self.assertNotIn("tested locally", text)
         files = build.gen_vendors(src)
@@ -27,7 +27,7 @@ class SiteSourcesTest(unittest.TestCase):
             row = next(line for line in build.gen_install_block(src, lang).splitlines()
                        if line.startswith("| Cursor |"))
             self.assertIn(".cursor/skills/ddlgate/", row)
-            self.assertIn("live install unverified until publication", row)
+            self.assertIn("live install not yet verified in a live agent session", row)
 
     def test_site_metadata_and_sources(self):
         with open(os.path.join(ROOT, "product.json"), encoding="utf-8") as fh:

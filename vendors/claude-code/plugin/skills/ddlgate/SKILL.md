@@ -4,7 +4,7 @@ description: Check Laravel migrations (and plain SQL migrations) for PostgreSQL 
 license: Apache-2.0
 compatibility: The script targets Python 3.8+ and uses the standard library only; the evidence records tests on 3.11, 3.12 and 3.13, not 3.8. It reads files as text and needs no PHP, database or network.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   author: Qidar Sarhan
 ---
 

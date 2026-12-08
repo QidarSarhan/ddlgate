@@ -7,6 +7,6 @@ Status: Taken from the vendor's documentation; not run in this repository's chec
 2. Open the project in Cursor and ask the agent to use `ddlgate` for a migration review.
 3. Check discovery and script output locally before relying on the integration; no successful Cursor installation is recorded here.
 
-Note: Documented-format install; live install unverified until publication. Cursor discovery and execution have not been verified.
+Note: Documented-format install; live install not yet verified in a live agent session. Cursor discovery and execution have not been verified.
 
 Scripts need Python 3.8+ (standard library only). Windows: `py -3 -I`; macOS/Linux: `python3 -I`.
