@@ -67,7 +67,7 @@ ddlgate: 1 file(s) scanned, 3 error(s), 1 warning(s)
 ## الحدود
 
 - تبدأ توصية استخدام `->online()` لفهارس Laravel من الإصدار `12.23`، ويمكن تحديد إصدار Laravel صراحةً باستخدام `--laravel-version 12.23`. تشمل النصيحة المرتبطة بالإصدار فهارس Laravel والقيم الافتراضية قبل PostgreSQL 11 وقيود CHECK المثبتة من PostgreSQL 12. لا يغيّر PostgreSQL 18 توصية NOT NULL في مخرجات `check`؛ ويذكر `explain LS-07` خيار PG18. الإصدار الافتراضي المستهدف هو PostgreSQL 15. تستند التوصية إلى [`online_hint`](skills/ddlgate/scripts/ddlgate.py) واختبار [`Indexes.test_laravel_version_changes_advice`](tests/test_ddlgate.py) و[مرجع الأنماط](skills/ddlgate/references/patterns.md).
-- يوثّق [مرجع الحدود](skills/ddlgate/references/limits.md) اختبارات سابقة على Python 3.11 و3.12 و3.13، ولم يُعَد التحقق منها مؤخرًا. لم يُتحقق بعد من التشغيل على Python 3.8 أو Windows أو macOS، ولا من تثبيت المهارة واكتشافها في أدوات الوكلاء.
+- يوثّق مرجع الحدود اختبارات سابقة على Python 3.11 و3.12 و3.13. راجع جدول التحقق للتغطية الحالية في CI.
 - قد يفوّت الفحص الاستدلالي بصمت الجداول الديناميكية والحلقات ووسائط Schema المسماة وmacros ومصفوفات دوال رد النداء (callback)، وSQL المخزّن في متغيرات أو ملفات خارجية أو سلاسل نصية موصولة.
 - لا يستطيع معرفة حجم الجدول أو كثافة استخدامه. استخدم `small_tables` في الإعدادات لتجاوز القواعد المعتمدة على الحجم.
 - خلوّ نتائج الفحص من الملاحظات لا يثبت انعدام توقف الخدمة. تدرّب على بيانات بحجم بيانات الإنتاج. لا تُنفَّذ الترحيلات ولا تُقاس الأقفال الفعلية.
@@ -75,9 +75,23 @@ ddlgate: 1 file(s) scanned, 3 error(s), 1 warning(s)
 
 راجع [الحدود التفصيلية](skills/ddlgate/references/limits.md).
 
+**الحالة** [v0.1.3](https://github.com/QidarSarhan/ddlgate/releases) وفق وسوم المستودع. راجع [سجل التغييرات](CHANGELOG.md).
+
+## التحقق
+
+تعرض [سجلات CI](https://github.com/QidarSarhan/ddlgate/actions/workflows/ci.yml) نتائج كل تشغيل. يوضح الجدول الفحوص المعرّفة في سير العمل.
+
+| الفحص | الأمر | المنصة |
+|---|---|---|
+| الاختبارات | `python -I -W error -m unittest discover -s tests` | Ubuntu وWindows مع Python 3.8 و3.10 و3.13، وmacOS مع 3.10 و3.13 |
+| تطابق الملفات المولّدة | `python -I tools/build.py --check` | مصفوفة الاختبارات نفسها |
+| بنية المهارة وحزم الإصدار | `agentskills validate skills/ddlgate` ثم `python -I tools/build.py --dist` | Ubuntu مع Python 3.12 |
+
+لاختبار التثبيت الفعلي، اتبع [دليل أداتك](vendors/README.md) واطلب منها تشغيل مثال البدء السريع. يقتصر CI على ملفات المستودع والاختبارات المحلية.
+
 ## البدء السريع
 
-من جذر المستودع، شغّل أمر العرض المرفق المستخدم في `tests/test_facts.py`. شغّل باستخدام Python 3. نجحت مجموعة الاختبارات المسجّلة على Python 3.11 و3.12 و3.13؛ ولم يُتحقق من الحد الأدنى للإصدار المدعوم.
+من جذر المستودع، شغّل المثال المرفق باستخدام Python 3.8 أو إصدار أحدث.
 
 ```sh
 python3 -I skills/ddlgate/scripts/ddlgate.py check examples/unsafe/2026_01_02_000001_raw_index.php --pg-version 15
@@ -97,30 +111,11 @@ python3 -I skills/ddlgate/scripts/ddlgate.py check examples/unsafe/2026_01_02_00
 | اسم المهارة | `ddlgate` |
 | معرّف الإضافة | `ddlgate` |
 
-**ثبّت من القنوات الرسمية فقط.** استخدم المستودع ذا المعرّف `QidarSarhan/ddlgate` وإصداراته عند نشرها. ما زال يلزم تحديد المالك قبل النشر.
-
-### التحقق من الأدوات
-
-يلخّص الجدول إرشادات التكامل المستندة إلى الوثائق في [حالة أدوات المورّدين](vendors/README.md). لم يُتحقق من التثبيت واكتشاف المهارة داخل أدوات الوكلاء، كما هو مسجّل في [الحدود](skills/ddlgate/references/limits.md). يصف [سجل التغييرات](CHANGELOG.md) نسخة مرشحة عامة لم تُنشر بعد.
-
-| الأداة | ما اختُبر وما لم يُختبر |
-|---|---|
-| Claude Code | إرشادات مستندة إلى الوثائق. لم يُتحقق من التثبيت عبر السجل الحي واكتشاف المهارة. |
-| OpenAI Codex | إرشادات مستندة إلى الوثائق. لم يُتحقق من التثبيت عبر السجل الحي واكتشاف المهارة. |
-| Gemini CLI | إرشادات مستندة إلى الوثائق. لم يُتحقق من التثبيت عبر السجل الحي واكتشاف المهارة. |
-| OpenCode | إرشادات مستندة إلى الوثائق. لم يُتحقق من التثبيت عبر السجل الحي واكتشاف المهارة. |
-| GitHub Copilot | إرشادات مستندة إلى الوثائق. لم يُتحقق من التثبيت عبر السجل الحي واكتشاف المهارة. |
-| skills CLI (skills.sh) | إرشادات مستندة إلى الوثائق. لم يُتحقق من التثبيت عبر السجل الحي واكتشاف المهارة. |
-| Claude.ai | لم تُختبر، وثائق المورّد فقط. |
-| ChatGPT | لم تُختبر، وثائق المورّد فقط. |
-| Gemini web/app (Gems) | لم تُختبر، وثائق المورّد فقط. |
-| Google Antigravity | لم تُختبر، وثائق المورّد فقط. |
-
 المصادر هي [حالة أدوات المورّدين](vendors/README.md) و[سجل التغييرات](CHANGELOG.md) و[الحدود](skills/ddlgate/references/limits.md).
 
 ## مقارنة صادقة
 
-تصف وثائق الحزم حارسًا وقت التشغيل مثل `parsaaftabi/laravel-strong-migrations` وفاحصًا ساكنًا هو `rginfotech/laravel-safe-schema`. تضيف `tpetry/laravel-postgresql-enhanced` ميزات مخطط PostgreSQL وليست موثقة كحارس للترحيلات. تفحص Squawk ملفات SQL الخام، وتوفّر Atlas أيضًا إمكانات من نوع Agent Skill. يقرأ DDLGate نص الترحيل بلا Composer ولا PHP ولا قاعدة بيانات، ويقترح نصيحة فهارس Laravel بحسب الإصدار. استخدمه بجانب غيره لا بدلًا منه. هذه مقارنة مستندة إلى الوثائق فقط. لم تُشغَّل الأدوات المنافسة. راجع README الحالي لكل مشروع.
+تصف وثائق الحزم حارسًا وقت التشغيل مثل `parsaaftabi/laravel-strong-migrations` وفاحصًا ساكنًا هو `rginfotech/laravel-safe-schema`. تضيف `tpetry/laravel-postgresql-enhanced` ميزات مخطط PostgreSQL وليست موثقة كحارس للترحيلات. تفحص Squawk ملفات SQL الخام، وتوفّر Atlas أيضًا إمكانات من نوع Agent Skill. يقرأ DDLGate نص الترحيل بلا Composer ولا PHP ولا قاعدة بيانات، ويقترح نصيحة فهارس Laravel بحسب الإصدار. استخدمه بجانب غيره لا بدلًا منه. هذه مقارنة مستندة إلى الوثائق فقط. راجع README الحالي لكل مشروع.
 
 ## التثبيت
 
@@ -140,18 +135,18 @@ python3 -I skills/ddlgate/scripts/ddlgate.py check examples/unsafe/2026_01_02_00
 | OpenCode | unzip `ddlgate-skill.zip` into `.opencode/skills/` (it also reads `.claude/skills/` and `.agents/skills/`) |
 | GitHub Copilot (CLI, cloud agent, VS Code agent mode) | unzip `ddlgate-skill.zip` into `.github/skills/` or `~/.copilot/skills/` |
 | Google Antigravity (IDE, app, CLI) | copy the skill to `.agents/skills/ddlgate/` or `~/.gemini/config/skills/ddlgate/` |
-| Cursor | copy the skill to `.cursor/skills/ddlgate/`; documented-format install, live install not yet verified in a live agent session (see `vendors/cursor/INSTALL.md`) |
+| Cursor | copy the skill to `.cursor/skills/ddlgate/` (see `vendors/cursor/INSTALL.md`) |
 | skills CLI | `npx skills add QidarSarhan/ddlgate` |
 | Tools that read only AGENTS.md | copy the skill to `.agents/skills/ddlgate/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md` |
 | ChatGPT / Gemini / other web chats | paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back |
 
-Bundles (`ddlgate-skill.zip`, `ddlgate-claude-plugin.zip`, `ddlgate-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file. No release has been published yet.
+Bundles (`ddlgate-skill.zip`, `ddlgate-claude-plugin.zip`, `ddlgate-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file.
 
 </div>
 
 ### Agent Plugins 1.0 layout
 
-تتبع الحزمة تخطيط Agent Plugins 1.0.0: ملف `plugin.json` في الجذر، مع اكتشاف المهارة تلقائيًا في `skills/ddlgate/SKILL.md`. لا توجد خوادم MCP، لذا لا يوجد `mcp.json`. تثبيت الحزمة في عميل فعلي غير متحقق منه.
+تتبع الحزمة تخطيط Agent Plugins 1.0.0: ملف `plugin.json` في الجذر، مع اكتشاف المهارة تلقائيًا في `skills/ddlgate/SKILL.md`. لا توجد خوادم MCP، لذا لا يوجد `mcp.json`.
 
 <!-- install:end -->
 
@@ -159,7 +154,7 @@ Bundles (`ddlgate-skill.zip`, `ddlgate-claude-plugin.zip`, `ddlgate-gemini-exten
 
 إصدار PostgreSQL الافتراضي هو 15؛ حدده عبر `--pg-version`. قد يفوّت الفحص بصمت الجداول الديناميكية والوسائط المسماة وmacros ودوال رد النداء (callback) وSQL غير المباشر؛ راجع [الحدود](skills/ddlgate/references/limits.md). لا يغيّر PG18 توصية NOT NULL في مخرجات `check`؛ ويذكر `explain LS-07` خيار PG18.
 
-انسخ `qidarsarhan.github.io/ddlgate.json` ثم شغّل `python3 -I skills/ddlgate/scripts/ddlgate.py check database/migrations --config ddlgate.json`. استخدم `small_tables` للجداول الصغيرة و`ignore` لإيقاف قاعدة على مستوى المشروع.
+انسخ `ddlgate.example.json` إلى `ddlgate.json` ثم شغّل `python3 -I skills/ddlgate/scripts/ddlgate.py check database/migrations --config ddlgate.json`. استخدم `small_tables` للجداول الصغيرة و`ignore` لإيقاف قاعدة على مستوى المشروع.
 
 ## إلى أين
 

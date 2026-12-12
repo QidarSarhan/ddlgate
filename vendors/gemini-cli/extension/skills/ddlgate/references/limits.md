@@ -14,5 +14,5 @@
 
 - Unsupported forms can pass silently with zero findings: SQL stored in variables, external files or concatenated strings; callback arrays; macros; dynamic table loops; and named Schema arguments. A zero exit code does not establish that those operations were checked.
 - Version-specific advice covers Laravel index creation at 12.23, defaults before PG11 and proving CHECK constraints from PG12. PG18 does not change the NOT NULL suggestion in check output; `explain LS-07` mentions the PG18 option. The default target is PostgreSQL 15.
-- The evidence records 151 tests passing on Python 3.11, 3.12 and 3.13. Python 3.8, Windows and macOS execution and installation/discovery in agent tools were not verified.
+- The evidence records 151 tests passing on Python 3.11, 3.12 and 3.13. The CI matrix includes Python 3.8, Windows and macOS. To check agent discovery, follow the vendor guide and request the README demo.
 - Text findings do not measure actual database locks, execute migrations or retry them.

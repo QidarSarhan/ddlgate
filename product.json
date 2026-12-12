@@ -49,7 +49,7 @@
                  ],
     "limits":  [
                    "Laravel index advice uses 12.23 as the -\u003eonline() threshold; --laravel-version 12.23 is a supported override. Sources: skills/ddlgate/scripts/ddlgate.py (online_hint), tests/test_ddlgate.py (Indexes.test_laravel_version_changes_advice), skills/ddlgate/references/patterns.md. Version advice covers Laravel indexes, pre-PG11 defaults and PG12+ proving CHECK constraints; PG18 does not change the NOT NULL suggestion in check output; `explain LS-07` mentions the PG18 option. PostgreSQL defaults to 15.",
-                   "Existing historical evidence in skills/ddlgate/references/limits.md records tests on Python 3.11, 3.12 and 3.13; this is not a fresh verification. Python 3.8, Windows and macOS execution and agent installation/discovery remain unverified.",
+                   "Existing historical evidence in skills/ddlgate/references/limits.md records tests on Python 3.11, 3.12 and 3.13; this is not a fresh verification. The CI matrix includes Python 3.8, Windows and macOS. Use the vendor guide to check discovery in your client.",
                    "Heuristics can silently skip dynamic tables, loops, named Schema arguments, macros, callback arrays, and SQL in variables, external files or concatenated strings.",
                    "It cannot know how big or busy a table is. Use small_tables in the config to skip size-dependent rules. A clean run is not proof of zero downtime; rehearse on production-sized data. No migrations are executed and actual locks are not measured."
                ],

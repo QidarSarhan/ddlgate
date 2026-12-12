@@ -10,15 +10,15 @@ import build
 
 
 class SiteSourcesTest(unittest.TestCase):
-    def test_cursor_generation_preserves_unverified_status(self):
+    def test_cursor_generation_documents_install_scope(self):
         src = build.load_sources(ROOT)
         vendor = next(v for v in build.VENDORS if v["dir"] == "cursor")
         self.assertEqual(vendor["status"], "docs")
         text = build._vendor_install_md(src, vendor)
         self.assertIn("# DDLGate with Cursor", text)
         self.assertIn("1. Copy `ddlgate` to `.cursor/skills/ddlgate`", text)
-        self.assertIn("live install not yet verified in a live agent session", text)
-        self.assertIn("have not been verified", text)
+        self.assertIn("Vendor documentation only.", text)
+        self.assertIn("ask Cursor to run the README example.", text)
         self.assertNotIn("tested locally", text)
         files = build.gen_vendors(src)
         self.assertEqual(files["vendors/cursor/INSTALL.md"].decode("utf-8"), text)
@@ -27,7 +27,7 @@ class SiteSourcesTest(unittest.TestCase):
             row = next(line for line in build.gen_install_block(src, lang).splitlines()
                        if line.startswith("| Cursor |"))
             self.assertIn(".cursor/skills/ddlgate/", row)
-            self.assertIn("live install not yet verified in a live agent session", row)
+            self.assertIn("vendors/cursor/INSTALL.md", row)
 
     def test_site_metadata_and_sources(self):
         with open(os.path.join(ROOT, "product.json"), encoding="utf-8") as fh:

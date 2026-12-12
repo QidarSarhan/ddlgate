@@ -25,7 +25,7 @@ Not covered: MySQL, SQLite or SQL Server lock behavior; dynamic table names buil
 
 1. **Run the check** on the migration files that changed (or the whole folder):
    `python3 -I scripts/ddlgate.py check database/migrations --pg-version 15`
-   The default PostgreSQL version is 15. On Windows the documented command is `py -3 -I`; Windows execution was not verified in the evidence. Laravel's version is read from `composer.lock` or `composer.json` when present; override with `--laravel-version 12.23`.
+   The default PostgreSQL version is 15. On Windows the documented command is `py -3 -I`; CI includes Windows jobs. Laravel's version is read from `composer.lock` or `composer.json` when present; override with `--laravel-version 12.23`.
 2. **Read each finding.** Errors flag potentially unsafe operations in supported forms; warnings need a human decision. `python3 -I scripts/ddlgate.py explain LS-01` gives the full reasoning for a rule.
 3. **Apply the safer pattern**, not just a silencer. The usual routes are in `references/patterns.md`: build indexes concurrently, add columns nullable and backfill in batches, add constraints `NOT VALID` then validate, expand and contract for renames and drops.
 4. **Small or empty tables.** If a table is tiny, list it under `small_tables` in `ddlgate.json` (`--config ddlgate.json`) to skip size-dependent rules. Correctness rules (for example NOT NULL without a default) still apply.

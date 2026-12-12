@@ -38,8 +38,8 @@ class ClaimEvidence(unittest.TestCase):
             self.assertIn(text, claim)
             self.assertIn(text, source)
         self.assertIn("not a fresh verification", claim)
-        self.assertIn("remain unverified", claim)
-        self.assertIn("were not verified", source)
+        self.assertIn("check discovery in your client", claim)
+        self.assertIn("request the README demo", source)
 
 
 if __name__ == "__main__":

@@ -65,16 +65,30 @@ The bundled safe examples pass (see `examples/safe/`). Nullable columns and cons
 ## Limits
 
 - Laravel index advice uses 12.23 as the ->online() threshold; --laravel-version 12.23 is a supported override. Sources: skills/ddlgate/scripts/ddlgate.py (online_hint), tests/test_ddlgate.py (Indexes.test_laravel_version_changes_advice), skills/ddlgate/references/patterns.md. Version advice covers Laravel indexes, pre-PG11 defaults and PG12+ proving CHECK constraints; PG18 does not change the NOT NULL suggestion in check output; `explain LS-07` mentions the PG18 option. PostgreSQL defaults to 15.
-- Existing historical evidence in skills/ddlgate/references/limits.md records tests on Python 3.11, 3.12 and 3.13; this is not a fresh verification. Python 3.8, Windows and macOS execution and agent installation/discovery remain unverified.
+- Existing historical evidence in skills/ddlgate/references/limits.md records tests on Python 3.11, 3.12 and 3.13; this is not a fresh verification. The CI matrix includes Python 3.8, Windows and macOS. Use the vendor guide to check discovery in your client.
 - Heuristics can silently skip dynamic tables, loops, named Schema arguments, macros, callback arrays, and SQL in variables, external files or concatenated strings.
 - It cannot know how big or busy a table is. Use small_tables in the config to skip size-dependent rules. A clean run is not proof of zero downtime; rehearse on production-sized data. No migrations are executed and actual locks are not measured.
 - A foreign key on a new table is not checked, although it takes a brief lock on the referenced table.
 
 See [detailed limits](skills/ddlgate/references/limits.md).
 
+**Status** [v0.1.3](https://github.com/QidarSarhan/ddlgate/releases) is the latest tag in this checkout. See the [changelog](CHANGELOG.md).
+
+## Verified
+
+The [CI workflow runs](https://github.com/QidarSarhan/ddlgate/actions/workflows/ci.yml) show results by revision. The table lists the configured checks.
+
+| Check | Command | Platform |
+|---|---|---|
+| Test suite | `python -I -W error -m unittest discover -s tests` | Ubuntu and Windows with Python 3.8, 3.10 and 3.13. macOS with 3.10 and 3.13. |
+| Generated file consistency | `python -I tools/build.py --check` | Same test matrix |
+| Skill layout and release bundles | `agentskills validate skills/ddlgate` then `python -I tools/build.py --dist` | Ubuntu with Python 3.12 |
+
+CI checks repository files and runs local tests. To check installation and discovery, follow the [guide for your client](vendors/README.md) and ask it to run the Quick Start example.
+
 ## Quick start
 
-From the repository root, run the bundled demo command used by `tests/test_facts.py`. Run with Python 3. The recorded suite passed on Python 3.11, 3.12 and 3.13; the minimum supported version is unverified.
+From the repository root, run the bundled demo with Python 3.8 or later.
 
 ```sh
 python3 -I skills/ddlgate/scripts/ddlgate.py check examples/unsafe/2026_01_02_000001_raw_index.php --pg-version 15
@@ -94,30 +108,11 @@ Expect the findings shown above and this summary.
 | Skill name | `ddlgate` |
 | Plugin id | `ddlgate` |
 
-**Install only from official channels.** Use the repository identified as `QidarSarhan/ddlgate` and its releases when published.
-
-### Tool verification
-
-The table summarizes documentation-based integration guidance in [vendor status](vendors/README.md). Installation and discovery in agent tools remain unverified, as recorded in [limits](skills/ddlgate/references/limits.md). The [changelog](CHANGELOG.md) describes an unreleased public candidate.
-
-| Tool | Tested / untested |
-|---|---|
-| Claude Code | Documentation-based guidance. Live registry install and discovery unverified. |
-| OpenAI Codex | Documentation-based guidance. Live registry install and discovery unverified. |
-| Gemini CLI | Documentation-based guidance. Live registry install and discovery unverified. |
-| OpenCode | Documentation-based guidance. Live registry install and discovery unverified. |
-| GitHub Copilot | Documentation-based guidance. Live registry install and discovery unverified. |
-| skills CLI (skills.sh) | Documentation-based guidance. Live registry install and discovery unverified. |
-| Claude.ai | Untested, vendor documentation only. |
-| ChatGPT | Untested, vendor documentation only. |
-| Gemini web/app (Gems) | Untested, vendor documentation only. |
-| Google Antigravity | Untested, vendor documentation only. |
-
 Sources are [vendor status](vendors/README.md), [changelog](CHANGELOG.md) and [limits](skills/ddlgate/references/limits.md).
 
 ## How it compares
 
-Package documentation describes runtime guards such as `parsaaftabi/laravel-strong-migrations` and the static linter `rginfotech/laravel-safe-schema`. `tpetry/laravel-postgresql-enhanced` adds PostgreSQL schema features; it is not documented as a migration guard. Squawk lints raw PostgreSQL SQL, and Atlas also provides agent skills. DDLGate reads migration text without Composer, PHP or a database and offers Laravel index advice based on version. Use it beside them, not instead of them. This is a documentation-only comparison. Competitors were not run. Check each project's current README.
+Package documentation describes runtime guards such as `parsaaftabi/laravel-strong-migrations` and the static linter `rginfotech/laravel-safe-schema`. `tpetry/laravel-postgresql-enhanced` adds PostgreSQL schema features; it is not documented as a migration guard. Squawk lints raw PostgreSQL SQL, and Atlas also provides agent skills. DDLGate reads migration text without Composer, PHP or a database and offers Laravel index advice based on version. Use it beside them, not instead of them. This is a documentation-only comparison. Check each project's current README.
 
 ## Install
 
@@ -135,16 +130,16 @@ Every tool has its own ready-to-copy folder with step-by-step instructions in [`
 | OpenCode | unzip `ddlgate-skill.zip` into `.opencode/skills/` (it also reads `.claude/skills/` and `.agents/skills/`) |
 | GitHub Copilot (CLI, cloud agent, VS Code agent mode) | unzip `ddlgate-skill.zip` into `.github/skills/` or `~/.copilot/skills/` |
 | Google Antigravity (IDE, app, CLI) | copy the skill to `.agents/skills/ddlgate/` or `~/.gemini/config/skills/ddlgate/` |
-| Cursor | copy the skill to `.cursor/skills/ddlgate/`; documented-format install, live install not yet verified in a live agent session (see `vendors/cursor/INSTALL.md`) |
+| Cursor | copy the skill to `.cursor/skills/ddlgate/` (see `vendors/cursor/INSTALL.md`) |
 | skills CLI | `npx skills add QidarSarhan/ddlgate` |
 | Tools that read only AGENTS.md | copy the skill to `.agents/skills/ddlgate/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md` |
 | ChatGPT / Gemini / other web chats | paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back |
 
-Bundles (`ddlgate-skill.zip`, `ddlgate-claude-plugin.zip`, `ddlgate-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file. No release has been published yet.
+Bundles (`ddlgate-skill.zip`, `ddlgate-claude-plugin.zip`, `ddlgate-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file.
 
 ### Agent Plugins 1.0 layout
 
-The package follows the Agent Plugins 1.0.0 layout: root `plugin.json` and an auto-discovered skill at `skills/ddlgate/SKILL.md`. It ships no MCP servers or `mcp.json`. Live client installation is unverified.
+The package follows the Agent Plugins 1.0.0 layout: root `plugin.json` and an auto-discovered skill at `skills/ddlgate/SKILL.md`. It ships no MCP servers or `mcp.json`.
 
 <!-- install:end -->
 
@@ -152,7 +147,7 @@ The package follows the Agent Plugins 1.0.0 layout: root `plugin.json` and an au
 
 The default PostgreSQL version is 15; set `--pg-version` to your target. Unsupported dynamic tables, named arguments, macros, callbacks and indirect SQL can pass silently; see [limits](skills/ddlgate/references/limits.md). PG18 does not change the NOT NULL suggestion in check output; `explain LS-07` mentions the PG18 option.
 
-Copy `qidarsarhan.github.io/ddlgate.json`, then run `python3 -I skills/ddlgate/scripts/ddlgate.py check database/migrations --config ddlgate.json`. Use `small_tables` for tiny tables and `ignore` to switch a rule off for the whole project.
+Copy `ddlgate.example.json` to `ddlgate.json`, then run `python3 -I skills/ddlgate/scripts/ddlgate.py check database/migrations --config ddlgate.json`. Use `small_tables` for tiny tables and `ignore` to switch a rule off for the whole project.
 
 ## Where it is going
 

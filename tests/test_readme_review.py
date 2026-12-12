@@ -33,9 +33,8 @@ class ReadmeReviewTest(unittest.TestCase):
 
     def test_comparison_is_documentation_only_with_no_execution_claim(self):
         self.assertIn("documentation-only comparison", self.pages["en"])
-        self.assertIn("Competitors were not run", self.pages["en"])
         self.assertIn("مستندة إلى الوثائق فقط", self.pages["ar"])
-        self.assertIn("لم تُشغَّل الأدوات المنافسة", self.pages["ar"])
+        self.assertIn("راجع README الحالي لكل مشروع", self.pages["ar"])
         self.assertNotIn("2026-11", self.pages["en"])
         self.assertNotIn("نوفمبر 2026", self.pages["ar"])
 
@@ -45,8 +44,8 @@ class ReadmeReviewTest(unittest.TestCase):
                 self.assertIn("](%s)" % path, page)
             self.assertNotIn("Tested locally", page)
             self.assertNotIn("اختُبرت محليًا", page)
-        self.assertIn("install and discovery unverified", self.pages["en"])
-        self.assertIn("لم يُتحقق من التثبيت", self.pages["ar"])
+        self.assertIn("To check installation and discovery", self.pages["en"])
+        self.assertIn("لاختبار التثبيت الفعلي", self.pages["ar"])
 
     def test_arabic_install_lead_in_direction_and_command_parity(self):
         ar = build.gen_install_block(self.src, "ar")

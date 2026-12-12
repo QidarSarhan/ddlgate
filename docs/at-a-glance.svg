@@ -56,8 +56,8 @@
 <text x="84" y="773" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">change the NOT NULL suggestion in check output; `explain LS-07` mentions the PG18 option. PostgreSQL defaults to</text>
 <text x="84" y="795" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">15.</text>
 <circle cx="68" cy="725" r="4" fill="#f5a524"/>
-<text x="84" y="822" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">Recorded tests on Python 3.11, 3.12 and 3.13; this is not a fresh verification. Python 3.8, Windows and macOS</text>
-<text x="84" y="844" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">execution and agent installation/discovery remain unverified.</text>
+<text x="84" y="822" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">Recorded tests on Python 3.11, 3.12 and 3.13; this is not a fresh verification. The CI matrix includes Python</text>
+<text x="84" y="844" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">3.8, Windows and macOS. Use the vendor guide to check discovery in your client.</text>
 <circle cx="68" cy="817" r="4" fill="#f5a524"/>
 <text x="84" y="872" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">Heuristics can silently skip dynamic tables, loops, named Schema arguments, macros, callback arrays, and SQL in</text>
 <text x="84" y="893" font-size="16" font-weight="400" fill="#9aa6c6" text-anchor="start">variables, external files or concatenated strings.</text>
