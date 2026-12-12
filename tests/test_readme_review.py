@@ -64,9 +64,27 @@ class ReadmeReviewTest(unittest.TestCase):
         self.assertEqual(len(re.findall(r"^#{2,3} ", self.pages["en"], re.M)),
                          len(re.findall(r"^#{2,3} ", self.pages["ar"], re.M)))
         for command in ("python3 -I skills/ddlgate/scripts/ddlgate.py check examples/unsafe/2026_01_02_000001_raw_index.php --pg-version 15",
-                        "python3 -I skills/ddlgate/scripts/ddlgate.py check database/migrations --config ddlgate.json"):
+                        'cp "$DDLGATE_DIR/ddlgate.example.json" ddlgate.json',
+                        'python3 -I "$DDLGATE_DIR/skills/ddlgate/scripts/ddlgate.py" check database/migrations --config ddlgate.json'):
             for page in self.pages.values():
                 self.assertIn(command, page)
+
+    def test_config_template_and_release_status(self):
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, "ddlgate.example.json")))
+        for page in self.pages.values():
+            self.assertIn("ddlgate/releases", page)
+            self.assertNotIn("qidarsarhan.github.io/ddlgate.json", page.lower())
+        self.assertNotIn("No release has been published yet.", self.pages["en"])
+        self.assertNotIn("لم يُنشر أي إصدار بعد", self.pages["ar"])
+        self.assertNotIn("ما زال يلزم تحديد المالك قبل النشر", self.pages["ar"])
+
+    def test_launch_and_security_doc_scope(self):
+        generated = build.generated(self.src)
+        for path, expected in (
+            ("docs/launch-kit.md", "Promotional copy for `QidarSarhan/ddlgate`"),
+            ("SECURITY.md", "known source patterns such as disallowed imports"),
+        ):
+            self.assertIn(expected, generated[path].decode("utf-8"))
 
     def test_generated_reads_templates(self):
         expected = build.generated(self.src)

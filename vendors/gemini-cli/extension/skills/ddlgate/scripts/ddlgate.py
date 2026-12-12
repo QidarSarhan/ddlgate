@@ -22,7 +22,51 @@ import argparse
 import json
 import os
 import re
+import stat
 import sys
+
+MAX_MIGRATION_BYTES = 4 * 1024 * 1024
+MAX_METADATA_BYTES = 4 * 1024 * 1024
+
+
+class InputError(ValueError):
+    pass
+
+
+def contained_path(path, directory):
+    resolved = os.path.realpath(path)
+    target = os.path.normcase(resolved)
+    root = os.path.normcase(directory)
+    if not target.startswith(os.path.join(root, "")) and target != root:
+        raise InputError("path resolves outside input directory %s: %s" % (directory, path))
+    return resolved
+
+
+def scan_directory(path):
+    absolute = os.path.abspath(path)
+    return contained_path(absolute, os.path.realpath(os.path.dirname(absolute)))
+
+
+def read_input(path, limit, errors="strict", directory=None):
+    target = contained_path(path, directory) if directory is not None else path
+    expected = os.stat(target)
+    if not stat.S_ISREG(expected.st_mode):
+        raise InputError("not a regular file: %s" % path)
+    with open(target, "rb") as fh:
+        before = os.fstat(fh.fileno())
+        if not os.path.samestat(expected, before):
+            raise InputError("file changed before reading: %s" % path)
+        if before.st_size > limit:
+            raise InputError("file exceeds %d byte limit: %s" % (limit, path))
+        data = fh.read(limit + 1)
+        after = os.fstat(fh.fileno())
+    if len(data) > limit:
+        raise InputError("file exceeds %d byte limit: %s" % (limit, path))
+    before_stamp = (before.st_size, before.st_mtime_ns, before.st_ctime_ns)
+    after_stamp = (after.st_size, after.st_mtime_ns, after.st_ctime_ns)
+    if before_stamp != after_stamp or len(data) != after.st_size:
+        raise InputError("file changed while reading: %s" % path)
+    return data.decode("utf-8", errors).replace("\r\n", "\n").replace("\r", "\n")
 
 VERSION = "0.1.0"
 
@@ -277,9 +321,9 @@ def line_of(src, offset):
 # ------------------------------------------------------------------ analysis
 
 class Context(object):
-    def __init__(self, pg, laravel, small, ignore, proven=()):
+    def __init__(self, pg, laravel, small, ignore):
         self.pg, self.laravel, self.small, self.ignore = pg, laravel, set(small), set(ignore)
-        self.proven = set(proven)  # (table, column) pairs with a CHECK (col IS NOT NULL) anywhere in the scanned files
+        self.checks = {}  # table -> constraint name -> (column, validated)
 
 
 _IDENT = r'(?:"[^"]+"|\w+)'
@@ -304,19 +348,14 @@ def timeout_offset(text):
     return None
 
 
-def find_proven(text):
-    alter = r"\bALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?" + _QNAME
-    validated = {
-        (m.group(1).lower(), m.group(2).lower())
-        for m in re.finditer(alter + r"\s+VALIDATE\s+CONSTRAINT\s+(" + _IDENT + r")", text, re.I)
-    }
-    check = (alter + r"\s+ADD\s+CONSTRAINT\s+(" + _IDENT + r")\s+CHECK\s*\(\s*("
-             + _IDENT + r")\s+IS\s+NOT\s+NULL\s*\)(\s+NOT\s+VALID\b)?")
-    return {
-        (bare(m.group(1)), bare(m.group(3)))
-        for m in re.finditer(check, text, re.I)
-        if not m.group(4) or (m.group(1).lower(), m.group(2).lower()) in validated
-    }
+def sql_name(name):
+    return tuple(part[1:-1] if part.startswith('"') else part.lower()
+                 for part in re.findall(_IDENT, name))
+
+
+_ADD_CHECK = re.compile(r"ADD\s+CONSTRAINT\s+(%s)\s+CHECK\s*\(\s*(%s)\s+IS\s+NOT\s+NULL\s*\)(\s+NOT\s+VALID)?" % (_IDENT, _IDENT), re.I)
+_DROP_CHECK = re.compile(r"DROP\s+CONSTRAINT\s+(?:IF\s+EXISTS\s+)?(%s)" % _IDENT, re.I)
+_VALIDATE_CHECK = re.compile(r"VALIDATE\s+CONSTRAINT\s+(%s)" % _IDENT, re.I)
 
 
 def online_hint(ctx):
@@ -628,17 +667,46 @@ def _raw_sql(sql, at, ctx, add, in_tx, state, created):
         return
     m = re.match(r"ALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?%s\s+(.*)$" % _QNAME, s, re.I)
     if not m:
-        if re.match(r"DROP\s+TABLE", up):
+        drop = re.match(r"DROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?(.*)", s, re.I)
+        if drop:
+            for name in _split_top(drop.group(1), ","):
+                table = re.match(_QNAME, name)
+                if table:
+                    ctx.checks.pop(sql_name(table.group(1)), None)
             _emit(ctx, add, "LS-10", at, None, "DROP TABLE removes a table running code may still use.")
         return
+    table = sql_name(m.group(1))
     t = bare(m.group(1))
     if t in created:
         return
-    for action in _split_top(m.group(2), ","):
-        _alter_action(action, at, t, ctx, add, in_tx, state, heavy)
+    actions = _split_top(m.group(2), ",")
+    checks = ctx.checks.get(table, {})
+    for action in actions:
+        drop = _DROP_CHECK.match(action)
+        if drop:
+            checks.pop(sql_name(drop.group(1)), None)
+        elif re.match(r"(?:RENAME|SET\s+SCHEMA|DROP\s+(?!CONSTRAINT\b))", action, re.I):
+            checks.clear()
+    proven = {column for column, valid in checks.values() if valid}
+    for action in actions:
+        _alter_action(action, at, t, ctx, add, in_tx, state, heavy, proven)
+    # Proof must exist before this statement and survive any drops in it.
+    for action in actions:
+        check = _ADD_CHECK.fullmatch(action)
+        validate = _VALIDATE_CHECK.fullmatch(action)
+        if check:
+            checks[sql_name(check.group(1))] = (sql_name(check.group(2)), not check.group(3))
+        elif validate:
+            name = sql_name(validate.group(1))
+            if name in checks:
+                checks[name] = (checks[name][0], True)
+    if checks:
+        ctx.checks[table] = checks
+    else:
+        ctx.checks.pop(table, None)
 
 
-def _alter_action(action, at, t, ctx, add, in_tx, state, heavy):
+def _alter_action(action, at, t, ctx, add, in_tx, state, heavy, proven):
     state["alter"] = True
     au = action.upper()
     plain = re.sub(r"'(?:[^']|'')*'", "''", action)   # string literals are not SQL
@@ -648,7 +716,7 @@ def _alter_action(action, at, t, ctx, add, in_tx, state, heavy):
     heavy()
     m = re.match(r"ALTER\s+(?:COLUMN\s+)?(%s)\s+SET\s+NOT\s+NULL\b" % _IDENT, action, re.I)
     if m:
-        if not (ctx.pg is not None and ctx.pg >= 12 and (t, bare(m.group(1))) in ctx.proven):
+        if not (ctx.pg is not None and ctx.pg >= 12 and sql_name(m.group(1)) in proven):
             _emit(ctx, add, "LS-07", at, t, "SET NOT NULL on '%s' scans the table under ACCESS EXCLUSIVE." % t)
         return
     if re.match(r"ADD\s+(?:CONSTRAINT\s+%s\s+)?(?:FOREIGN\s+KEY|CHECK)\b" % _IDENT, au) or (re.match(r"ADD\s+(?:COLUMN\s+)?", au) and "REFERENCES" in au and not re.match(r"ADD\s+CONSTRAINT", au)):
@@ -690,6 +758,8 @@ def _alter_action(action, at, t, ctx, add, in_tx, state, heavy):
 def detect_laravel(paths, project_root=None):
     root = os.path.abspath(project_root) if project_root else None
     for p in paths:
+        if os.path.isdir(p):
+            scan_directory(p)
         d = os.path.abspath(p if os.path.isdir(p) else os.path.dirname(p))
         boundary = root if root and (d == root or d.startswith(root.rstrip(os.sep) + os.sep)) else None
         if boundary is None:
@@ -707,8 +777,9 @@ def detect_laravel(paths, project_root=None):
                 f = os.path.join(d, name)
                 if os.path.isfile(f):
                     try:
-                        with open(f, encoding="utf-8") as fh:
-                            data = json.load(fh)
+                        data = json.loads(read_input(f, MAX_METADATA_BYTES, directory=os.path.realpath(d)))
+                    except InputError:
+                        raise
                     except (OSError, ValueError):
                         continue
                     if not isinstance(data, dict):
@@ -737,36 +808,32 @@ def parse_version(text):
 
 
 def collect(paths):
-    files = []
+    files = {}
     for p in paths:
         if os.path.isdir(p):
+            directory = scan_directory(p)
             for root, dirs, names in os.walk(p):
                 dirs.sort()
-                files += [os.path.join(root, n) for n in sorted(names) if n.endswith((".php", ".sql"))]
+                for name in dirs[:]:
+                    child = os.path.join(root, name)
+                    target = contained_path(child, directory)
+                    if os.path.normcase(target) != os.path.normcase(os.path.join(os.path.realpath(root), name)):
+                        dirs.remove(name)
+                for name in names:
+                    if name.endswith((".php", ".sql")):
+                        files[os.path.join(root, name)] = directory
         elif os.path.isfile(p):
-            files.append(p)
+            files[p] = os.path.realpath(os.path.dirname(p))
         else:
             raise ValueError("no such file or directory: %s" % p)
-    return files
+    return sorted(files.items(), key=lambda item: (os.path.basename(item[0]), item[0]))
 
 
 def run_check(paths, pg=15, laravel=None, small=(), ignore=()):
-    files = collect(paths)
-    texts = []
-    for f in files:
-        with open(f, encoding="utf-8", errors="replace") as fh:
-            texts.append(fh.read())
-    proven = set()
-    for f, t in zip(files, texts):
-        if f.endswith(".php"):
-            ddl = strip_comments(t)[0]
-        else:
-            ddl = re.sub(r"""('(?:''|[^'])*'|"(?:""|[^"])*")|--[^\n]*|/\*.*?\*/""",
-                         lambda m: m.group(1) or " ", t, flags=re.S)
-        proven |= find_proven(ddl)
-    ctx = Context(pg, laravel, small, ignore, proven)
+    ctx = Context(pg, laravel, small, ignore)
     results, scanned = [], 0
-    for f, text in zip(files, texts):
+    for f, directory in collect(paths):
+        text = read_input(f, MAX_MIGRATION_BYTES, errors="replace", directory=directory)
         scanned += 1
         if f.endswith(".sql"):
             found, waivers = analyze_sql_file(f, text, ctx)
@@ -806,8 +873,7 @@ def render_text(results, scanned):
 def load_config(path):
     if not path:
         return {}
-    with open(path, encoding="utf-8") as fh:
-        data = json.load(fh)
+    data = json.loads(read_input(path, MAX_METADATA_BYTES, directory=os.path.realpath(os.path.dirname(path))))
     if not isinstance(data, dict):
         raise ValueError("config must be a JSON object")
     for key in ("small_tables", "ignore"):

@@ -806,7 +806,7 @@ def gen_launch_md(src):
     repo = p["repo"]
     return """# Launch kit (generated)
 
-Use after the repository is public. Replace `%(repo)s` with the real repository first. Every number below comes from `product.json`.
+Promotional copy for `%(repo)s`. Every number below comes from `product.json`.
 
 ## One-line tagline
 

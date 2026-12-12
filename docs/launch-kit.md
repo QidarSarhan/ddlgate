@@ -1,6 +1,6 @@
 # Launch kit (generated)
 
-Use after the repository is public. Replace `QidarSarhan/ddlgate` with the real repository first. Every number below comes from `product.json`.
+Promotional copy for `QidarSarhan/ddlgate`. Every number below comes from `product.json`.
 
 ## One-line tagline
 

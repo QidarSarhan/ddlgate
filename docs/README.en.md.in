@@ -98,7 +98,14 @@ Package documentation describes runtime guards such as `parsaaftabi/laravel-stro
 
 The default PostgreSQL version is 15; set `--pg-version` to your target. Unsupported dynamic tables, named arguments, macros, callbacks and indirect SQL can pass silently; see [limits](skills/ddlgate/references/limits.md). PG18 does not change the NOT NULL suggestion in check output; `explain LS-07` mentions the PG18 option.
 
-Copy `ddlgate.example.json` to `ddlgate.json`, then run `python3 -I skills/ddlgate/scripts/ddlgate.py check database/migrations --config ddlgate.json`. Use `small_tables` for tiny tables and `ignore` to switch a rule off for the whole project.
+From your Laravel project root, set `DDLGATE_DIR` to the path of your DDLGate checkout, then run:
+
+```sh
+cp "$DDLGATE_DIR/ddlgate.example.json" ddlgate.json
+python3 -I "$DDLGATE_DIR/skills/ddlgate/scripts/ddlgate.py" check database/migrations --config ddlgate.json
+```
+
+Use `small_tables` for tiny tables and `ignore` to switch a rule off for the whole project. Each migration, config and Composer metadata file is capped at 4 MiB. Oversized inputs and links that resolve outside their input directory produce an input error (exit code 2).
 
 ## Where it is going
 

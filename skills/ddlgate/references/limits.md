@@ -8,7 +8,7 @@
 - Behavior is described for PostgreSQL. Other databases lock differently.
 - A clean run is not proof of zero downtime. Rehearse on a production-sized copy.
 - A foreign key on a table created in the same migration is not checked, although it takes a brief lock on the referenced live table.
-- `SET NOT NULL` is accepted without a warning on PostgreSQL 12+ only when a `CHECK (col IS NOT NULL)` for the same table and column appears in the scanned files; scan the whole migrations folder so earlier migrations are seen.
+- On PostgreSQL 12+, LS-07 can use an earlier valid `CHECK (col IS NOT NULL)` on the same table and column. The scanner processes files in filename order, uses recognizable SQL in PHP `up()` methods and standalone SQL files, and stops using a constraint after a recognized drop. Scan the whole migrations folder to include earlier migrations. Runtime control flow and database state can affect whether a check exists.
 - A `lock_timeout` is recognized only as `SET [LOCAL|SESSION] lock_timeout = <non-zero>` written before the first lock-heavy statement.
 - PHP 8 named arguments in the Schema::table call (for example table: 'users') are not recognized.
 

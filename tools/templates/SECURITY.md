@@ -13,8 +13,8 @@ Only the latest release is supported.
 
 - The scripts under `skills/@@NAME@@/scripts/` use only the Python standard library.
 - They make no network calls, start no processes and run no dynamic code (`eval`, `exec`, `subprocess`).
-  `tests/test_quality.py` fails the build if that changes.
-- They write files only to paths you pass on the command line.
+  `tests/test_quality.py` checks the scripts for known source patterns such as disallowed imports.
+- The scanner reads local inputs and prints findings to standard output.
 - A skill is instructions plus scripts that your agent follows. Read `SKILL.md` before installing any skill, ours included.
 
 ## Verifying a download

@@ -101,7 +101,14 @@ python3 -I skills/ddlgate/scripts/ddlgate.py check examples/unsafe/2026_01_02_00
 
 إصدار PostgreSQL الافتراضي هو 15؛ حدده عبر `--pg-version`. قد يفوّت الفحص بصمت الجداول الديناميكية والوسائط المسماة وmacros ودوال رد النداء (callback) وSQL غير المباشر؛ راجع [الحدود](skills/ddlgate/references/limits.md). لا يغيّر PG18 توصية NOT NULL في مخرجات `check`؛ ويذكر `explain LS-07` خيار PG18.
 
-انسخ `ddlgate.example.json` إلى `ddlgate.json` ثم شغّل `python3 -I skills/ddlgate/scripts/ddlgate.py check database/migrations --config ddlgate.json`. استخدم `small_tables` للجداول الصغيرة و`ignore` لإيقاف قاعدة على مستوى المشروع.
+من جذر مشروع Laravel، اضبط `DDLGATE_DIR` على مسار نسختك المحلية من مستودع DDLGate، ثم نفّذ الأمرين التاليين.
+
+```sh
+cp "$DDLGATE_DIR/ddlgate.example.json" ddlgate.json
+python3 -I "$DDLGATE_DIR/skills/ddlgate/scripts/ddlgate.py" check database/migrations --config ddlgate.json
+```
+
+استخدم `small_tables` للجداول الصغيرة و`ignore` لإيقاف قاعدة على مستوى المشروع. الحد الأقصى لكل ملف ترحيل أو إعداد أو بيانات Composer الوصفية هو 4 ميبيبايت. يؤدي تجاوز الحد أو وجود رابط يشير إلى خارج مجلد الإدخال إلى خطأ إدخال (رمز الخروج 2).
 
 ## إلى أين
 

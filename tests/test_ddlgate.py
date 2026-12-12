@@ -295,7 +295,8 @@ class Hygiene(unittest.TestCase):
                 mods |= {a.name.split(".")[0] for a in n.names}
             elif isinstance(n, ast.ImportFrom):
                 mods.add((n.module or "").split(".")[0])
-        self.assertLessEqual(mods, {"argparse", "json", "os", "re", "sys"})
+        # The bounded input reader uses stat.S_ISREG to reject special files.
+        self.assertLessEqual(mods, {"argparse", "json", "os", "re", "stat", "sys"})
 
 
 class Week14DDLGate(unittest.TestCase):
