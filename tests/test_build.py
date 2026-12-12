@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, ".."))
@@ -24,6 +25,19 @@ SKILL = SRC["skill_dir"]
 def _read(rel):
     with open(os.path.join(REPO, rel), encoding="utf-8") as fh:
         return fh.read()
+
+
+def _exists_with_exact_case(parent, relative_path):
+    """Check every named component against its parent directory."""
+    try:
+        for component in Path(relative_path).parts:
+            if component != ".." and component not in os.listdir(parent):
+                return False
+            parent = os.path.join(parent, component)
+        os.stat(parent)
+    except (OSError, ValueError):
+        return False
+    return True
 
 
 class GeneratedFilesTest(unittest.TestCase):
@@ -156,7 +170,7 @@ class SkillSelfContainedTest(unittest.TestCase):
         body = SRC["body"]
         refs = set(re.findall(r"`((?:scripts|references|assets|examples|agents)/[^`\s]+)`", body))
         self.assertTrue(refs, "SKILL.md should point to its bundled files")
-        missing = [r for r in sorted(refs) if not os.path.exists(os.path.join(SKILL, r.rstrip("/")))]
+        missing = [r for r in sorted(refs) if not _exists_with_exact_case(SKILL, r.rstrip("/"))]
         self.assertEqual(missing, [])
 
     def test_skill_never_tells_the_agent_to_run_repo_only_files(self):

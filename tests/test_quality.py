@@ -10,6 +10,7 @@ import os
 import re
 import sys
 import unittest
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, ".."))
@@ -39,6 +40,19 @@ def _files(base, exts, skip_dirs=SKIP):
 def _read(path):
     with open(path, encoding="utf-8") as fh:
         return fh.read()
+
+
+def _exists_with_exact_case(parent, relative_path):
+    """Check every named component against its parent directory."""
+    try:
+        for component in Path(relative_path).parts:
+            if component != ".." and component not in os.listdir(parent):
+                return False
+            parent = os.path.join(parent, component)
+        os.stat(parent)
+    except (OSError, ValueError):
+        return False
+    return True
 
 
 def _rel(path):
@@ -261,7 +275,8 @@ class RepositoryHygiene(unittest.TestCase):
         for readme in ("README.md", "README.ar.md"):
             text = _read(os.path.join(REPO, readme))
             for target in re.findall(r"\]\((?!https?:|#|mailto:)([^)\s]+)\)", text):
-                self.assertTrue(os.path.exists(os.path.join(REPO, target.split("#")[0])), "%s -> %s" % (readme, target))
+                self.assertTrue(_exists_with_exact_case(REPO, target.split("#")[0]),
+                                "%s -> %s" % (readme, target))
 
 
 class ClaimsMatchTheCode(unittest.TestCase):
