@@ -68,7 +68,7 @@ def read_input(path, limit, errors="strict", directory=None):
         raise InputError("file changed while reading: %s" % path)
     return data.decode("utf-8", errors).replace("\r\n", "\n").replace("\r", "\n")
 
-VERSION = "0.1.0"
+VERSION = "0.1.4"
 
 # id -> (severity, short title)
 RULES = {

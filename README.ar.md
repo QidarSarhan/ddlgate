@@ -75,7 +75,7 @@ ddlgate: 1 file(s) scanned, 3 error(s), 1 warning(s)
 
 راجع [الحدود التفصيلية](skills/ddlgate/references/limits.md).
 
-**الحالة** [v0.1.3](https://github.com/QidarSarhan/ddlgate/releases) وفق وسوم المستودع. راجع [سجل التغييرات](CHANGELOG.md).
+**الحالة** [v0.1.4](https://github.com/QidarSarhan/ddlgate/releases/tag/v0.1.4). راجع [سجل التغييرات](CHANGELOG.md).
 
 ## التحقق
 
@@ -136,7 +136,7 @@ python3 -I skills/ddlgate/scripts/ddlgate.py check examples/unsafe/2026_01_02_00
 | GitHub Copilot (CLI, cloud agent, VS Code agent mode) | unzip `ddlgate-skill.zip` into `.github/skills/` or `~/.copilot/skills/` |
 | Google Antigravity (IDE, app, CLI) | copy the skill to `.agents/skills/ddlgate/` or `~/.gemini/config/skills/ddlgate/` |
 | Cursor | copy the skill to `.cursor/skills/ddlgate/` (see `vendors/cursor/INSTALL.md`) |
-| skills CLI | `npx skills add QidarSarhan/ddlgate` |
+| skills CLI | `npx skills add QidarSarhan/ddlgate --skill ddlgate` |
 | Tools that read only AGENTS.md | copy the skill to `.agents/skills/ddlgate/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md` |
 | ChatGPT / Gemini / other web chats | paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back |
 

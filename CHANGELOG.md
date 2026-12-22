@@ -1,11 +1,12 @@
 # Changelog
 
-## Week 14 fixes
+All notable changes are listed here. Versions follow Semantic Versioning.
 
-The scanner recognizes fractional SQL lock timeouts, requires validation for NOT VALID checks used as NOT NULL proof, reports raw DROP CONSTRAINT under LS-11, and bounds Laravel detection to the scanned repository or project root.
+## [0.1.4] - 2026-12-23
 
-
-All notable changes are listed here. Format follows Keep a Changelog; versions follow Semantic Versioning.
+- The scanner recognizes fractional SQL lock timeouts, requires validation for NOT VALID checks used as NOT NULL proof, reports raw DROP CONSTRAINT under LS-11, and bounds Laravel detection to the scanned repository or project root.
+- JSON reports now use the version in the skill metadata.
+- Both README install tables now select DDLGate explicitly with `--skill ddlgate`.
 
 ## [0.1.3] - 2026-12-08
 

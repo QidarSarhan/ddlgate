@@ -50,6 +50,13 @@ class GeneratedFilesTest(unittest.TestCase):
         self.assertEqual(os.listdir(os.path.join(REPO, "skills")), [NAME])
         self.assertTrue(build.NAME_RE.match(NAME))
 
+    def test_script_version_matches_skill_metadata(self):
+        script = os.path.join(SKILL, "scripts", "ddlgate.py")
+        result = subprocess.run([sys.executable, "-I", script, "check",
+                                 os.path.join(REPO, "examples", "safe"), "--format", "json"],
+                                capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(result.stdout)["version"], SRC["version"])
+
     def test_claude_plugin_manifest(self):
         plugin = json.loads(_read(".claude-plugin/plugin.json"))
         self.assertEqual(plugin["name"], NAME)
