@@ -1,0 +1,36 @@
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 40%,#301126 0,transparent 68%),var(--bg)}
+.arcade{max-width:1040px;padding-block:clamp(16px,3vh,40px) 26px}
+.game-title,.hud,.game-actions,#overlay{display:flex;align-items:center;justify-content:space-between}
+.game-title{gap:14px;flex-wrap:wrap}
+.game-title h1{font-size:clamp(2.7rem,5.6vw,5.1rem);letter-spacing:-.055em;line-height:1.16}
+.game-title h1:lang(ar){font-size:clamp(2rem,4vw,4.1rem);letter-spacing:0;line-height:1.5}
+.hud{gap:clamp(24px,3.3vw,52px);text-align:center}
+.hud span{display:grid;gap:1px;color:var(--soft);font-size:.93rem}
+.hud b{font:700 1.82rem/1.1 DM,sans-serif;letter-spacing:-.045em;color:#ff88bf}
+.hud span:last-child b{color:var(--coral)}.hud span:first-child b{color:white}
+.guide{color:#e1d4e4;margin:15px 0 20px;font-size:1.07rem;line-height:1.65}
+#field{height:clamp(305px,44vh,505px);position:relative;background:#100816;border:1px solid #573248;border-radius:18px;overflow:hidden;isolation:isolate}
+#field canvas,#targets,#overlay{position:absolute;inset:0;width:100%;height:100%}
+#overlay{justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:14px}
+#overlay[hidden],#prompt[hidden],#targets[hidden],#overlay :empty{display:none}
+#overlay strong{font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.2;letter-spacing:-.045em}
+#overlay strong:lang(ar){letter-spacing:0;line-height:1.6}#stats{max-width:90%;color:#f9e1ee;text-wrap:balance}#start{min-width:178px;font-size:1.07rem}
+#prompt{position:absolute;inset-inline:0;top:12px;text-align:center;pointer-events:none;color:#ffe4eb;font-size:1.08rem;font-weight:600;padding-inline:10px}
+#targets{pointer-events:none}.packet,.token{position:absolute;transform:translate(-50%,-50%);background:#211325f7;color:#fff3f6;text-align:center;border:1px solid #ff688a;border-radius:11px;box-shadow:0 0 25px #ff267135;overflow-wrap:anywhere;font:600 1.16rem/1.55 var(--mono);padding:12px 18px}
+.packet{max-width:90%;width:max-content;left:50%;pointer-events:none}
+.packet b{color:#ff92b7}.token{font-size:.95rem;padding:7px 9px;border-color:#b94e7f;min-height:45px;pointer-events:auto;cursor:crosshair;line-height:1.25}
+.token:hover,.token.aim{border-color:#ffb298;box-shadow:0 0 20px #ff553f7d;color:white}
+.token:active{transform:translate(-50%,-50%)}
+.game-actions{margin:14px auto 0;gap:12px}
+.game-actions button{flex:1;border:1px solid #62475f;background:#281730;font-weight:700;border-radius:10px;min-height:56px;font-size:1.07rem;gap:14px}
+.game-actions #pass,.game-actions #throw{color:#ffe2f9;background:#451536;border-color:#a93975}
+.game-actions #block{color:#200911;background:linear-gradient(120deg,#ff8851,#ff5c70);border-color:#ff8c70}
+.game-actions #pause{flex:0 0 18%;min-width:135px}.game-actions button:hover:enabled{filter:brightness(1.2)}
+kbd{font:600 .88rem var(--mono);border:1px solid currentColor;border-radius:5px;padding:3px 7px}
+.game-actions button:disabled{opacity:.75}
+#live{text-align:center;margin-top:16px;color:#f4ddea;line-height:1.65;min-height:2em;overflow-wrap:anywhere}
+.fine{text-align:center;color:var(--muted);font-size:.88rem;margin-top:8px}
+@media(max-width:760px){.arcade{padding-top:8px}.game-title{display:grid;grid-template-columns:100%}.game-title h1,.game-title h1:lang(ar){font-size:2.4rem}.hud{gap:12px}.hud span{font-size:.85rem}.hud b{font-size:1.4rem}.guide{font-size:1rem;margin:12px 0}.game-actions{gap:7px}.game-actions button{font-size:.95rem;min-height:49px}.game-actions #pause{min-width:29%}kbd{display:none}.packet{font-size:.93rem;padding:10px 13px}.token{font-size:.8rem;padding:5px 4px;min-height:44px}.game-actions button:lang(ar){font-size:.88rem}#prompt{font-size:.95rem}#live{font-size:.93rem}.fine{font-size:.81rem}header .actions{gap:15px;font-size:.9rem}header .actions svg{display:none}#field{height:clamp(300px,39vh,410px)}[data-game=roundup] #field{min-height:395px}}
+@media(max-width:430px){header .actions{font-size:.79rem;gap:10px}.actions .lang{font-size:.78rem}header .brand{font-size:1.07rem}header .brand svg{width:26px}.game-title h1:lang(ar){font-size:1.85rem}.guide:lang(ar){font-size:.92rem}}
+
+#targets .packet{white-space:normal}.arcade header a{min-width:44px}.packet{box-shadow:0 0 45px #ff2f8044,inset 0 0 16px #fa358a17}.token{background:#241528}
