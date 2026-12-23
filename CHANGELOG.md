@@ -25,8 +25,6 @@ All notable changes are listed here. Versions follow Semantic Versioning.
 
 Initial tagged version.
 
-**Historical note:** DDLGate (formerly LockShield) was renamed before Beta.
-
 - Add the Agent Plugins 1.0.0 root manifest and layout documentation.
 - 15 rules covering locks, compatibility, data risks and waiver hygiene for Laravel migrations and plain SQL files on PostgreSQL, each with a safer pattern.
 - Laravel index advice changes at 12.23; PostgreSQL handling changes for defaults before 11 and proving CHECK constraints from 12. For PG18, check output does not suggest the newer `NOT NULL ... NOT VALID` alternative. `explain LS-07` mentions it.
