@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" width="1280" height="670" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-<title id="t">DDLGate: من المشكلة إلى القيمة</title>
+<title id="t">DDLGate: فحص الترحيلات قبل النشر</title>
 <desc id="d">قد ينجح ترحيل (migration) على جهازك ثم يجمّد جدولًا كثير الاستخدام في بيئة الإنتاج، فتنتظر كل الطلبات انتهاء أمر واحد معلّق. يسهّل Laravel كتابة تغييرات المخطط، لكن القفل الذي يكتسبه كل تغيير لا يتضح إلا عند تعثّر النشر. يوفر ddlgate لوكيلك سكربتًا واحدًا يعتمد على المكتبة القياسية ويضم 15 قاعدة لفحص الأقفال والتوافق ومخاطر البيانات وصحة الإعفاءات، مع حل مقترح لكل قاعدة.</desc>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
 <rect width="1280" height="670" fill="#ffffff"/>
@@ -7,7 +7,7 @@
 <text x="1220" y="124" font-size="22" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">Lock-risk linter for Laravel and PostgreSQL migrations</text>
 <rect x="60" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="60" y="160" width="275" height="8" rx="4" fill="#0b6e4f"/>
-<text x="313" y="206" font-size="24" font-weight="800" fill="#0b6e4f" text-anchor="start" direction="rtl">القيمة .4</text>
+<text x="313" y="206" font-size="24" font-weight="800" fill="#0b6e4f" text-anchor="start" direction="rtl">النتائج .4</text>
 <text x="313" y="244" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start" direction="rtl">الخطر يظهر قبل النشر</text>
 <text x="313" y="269" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">يرصد الفحص عند المراجعة عمليات</text>
 <text x="313" y="289" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">إنشاء الفهارس وإضافة NOT NULL</text>
@@ -30,7 +30,7 @@
 <text x="313" y="672" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">ذكر سبب لكل إعفاء.</text>
 <rect x="355" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="355" y="160" width="275" height="8" rx="4" fill="#1d4ed8"/>
-<text x="608" y="206" font-size="24" font-weight="800" fill="#1d4ed8" text-anchor="start" direction="rtl">الحل .3</text>
+<text x="608" y="206" font-size="24" font-weight="800" fill="#1d4ed8" text-anchor="start" direction="rtl">طريقة العمل .3</text>
 <text x="608" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">يوفر ddlgate لوكيلك</text>
 <text x="608" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">سكربتًا واحدًا يعتمد على</text>
 <text x="608" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">المكتبة القياسية ويضم 15</text>
@@ -40,7 +40,7 @@
 <text x="608" y="392" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">مقترح لكل قاعدة.</text>
 <rect x="650" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="650" y="160" width="275" height="8" rx="4" fill="#b45309"/>
-<text x="903" y="206" font-size="24" font-weight="800" fill="#b45309" text-anchor="start" direction="rtl">الفجوة .2</text>
+<text x="903" y="206" font-size="24" font-weight="800" fill="#b45309" text-anchor="start" direction="rtl">السياق .2</text>
 <text x="903" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">يسهّل Laravel كتابة</text>
 <text x="903" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">تغييرات المخطط، لكن القفل</text>
 <text x="903" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">الذي يكتسبه كل تغيير لا</text>

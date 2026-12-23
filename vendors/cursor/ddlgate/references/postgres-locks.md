@@ -8,7 +8,7 @@
 | `ADD FOREIGN KEY` | SHARE ROW EXCLUSIVE on both tables | writes to both tables |
 | `VALIDATE CONSTRAINT` | SHARE UPDATE EXCLUSIVE (plus ROW SHARE on the referenced table for a foreign key) | does not block normal reads or writes |
 | `DROP INDEX` | ACCESS EXCLUSIVE | everything |
-| `DROP INDEX CONCURRENTLY` | Lock mode not established by the reviewed documentation | waits for conflicting transactions; cannot run in a transaction or drop an index backing a constraint |
+| `DROP INDEX CONCURRENTLY` | Exact lock mode unspecified here | waits for conflicting transactions; cannot run in a transaction or drop an index backing a constraint |
 
 Queueing is the real danger: a waiting ACCESS EXCLUSIVE request makes later queries wait behind it, even plain SELECTs. Locks are held until the transaction ends, so a long migration transaction extends them.
 

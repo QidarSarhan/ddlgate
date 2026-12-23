@@ -2,7 +2,7 @@
 name: ddlgate
 description: Check Laravel migrations (and plain SQL migrations) for PostgreSQL lock risks before deploy - indexes built without CONCURRENTLY, NOT NULL columns added to live tables, volatile defaults and type changes that rewrite a table, foreign keys without NOT VALID, risky renames and drops. Use when writing, reviewing or deploying a migration, or when a deploy froze a table. راجع لي migration في Laravel قبل النشر، وشوف مخاطر قفل الجداول في PostgreSQL وهل إضافة index أو NOT NULL ممكن تعطل الطلبات. Not for architecture specs, local secret masking, MENA payment flows, schema equivalence proofs or spreadsheet conversion.
 license: Apache-2.0
-compatibility: The script targets Python 3.8+ and uses the standard library only; the evidence records tests on 3.11, 3.12 and 3.13, not 3.8. It reads files as text and needs no PHP, database or network.
+compatibility: Python 3.8+ with the standard library only. The script reads text files and needs no PHP, database or network.
 metadata:
   version: "0.1.4"
   author: Qidar Sarhan
@@ -23,10 +23,17 @@ Not covered: MySQL, SQLite or SQL Server lock behavior; dynamic table names buil
 
 ## Workflow
 
-1. **Run the check** on the migration files that changed (or the whole folder):
-   `python3 -I scripts/ddlgate.py check database/migrations --pg-version 15`
-   The default PostgreSQL version is 15. On Windows the documented command is `py -3 -I`; CI includes Windows jobs. Laravel's version is read from `composer.lock` or `composer.json` when present; override with `--laravel-version 12.23`.
-2. **Read each finding.** Errors flag potentially unsafe operations in supported forms; warnings need a human decision. `python3 -I scripts/ddlgate.py explain LS-01` gives the full reasoning for a rule.
+Stay in the user's project directory and give the full path of `scripts/ddlgate.py`, so that relative paths point at the user's files. For example, if this file is `/opt/skills/ddlgate/SKILL.md`, check `database/migrations/add_index.php` with:
+
+```sh
+python3 -I /opt/skills/ddlgate/scripts/ddlgate.py check database/migrations/add_index.php --pg-version 15
+```
+
+Use the real location of this file instead of `/opt/skills`. On Windows, replace `python3 -I` with `py -3 -I` and keep the rest.
+
+1. **Run the check** on changed migrations or their folder.
+   The default PostgreSQL version is 15. Laravel's version is read from `composer.lock` or `composer.json` when present; override with `--laravel-version 12.23`.
+2. **Read each finding.** Errors flag potentially unsafe operations in supported forms; warnings need a human decision. `python3 -I /opt/skills/ddlgate/scripts/ddlgate.py explain LS-01` gives the full reasoning for a rule.
 3. **Apply the safer pattern**, not just a silencer. The usual routes are in `references/patterns.md`: build indexes concurrently, add columns nullable and backfill in batches, add constraints `NOT VALID` then validate, expand and contract for renames and drops.
 4. **Small or empty tables.** If a table is tiny, list it under `small_tables` in `ddlgate.json` (`--config ddlgate.json`) to skip size-dependent rules. Correctness rules (for example NOT NULL without a default) still apply.
 5. **Waive only with a reason**: `// ddlgate-ignore LS-10: column unused since release 4.2`. A waiver without a reason is itself an error (LS-00). Use `ddlgate-ignore-file` for the whole file.
@@ -59,10 +66,10 @@ Exit code 0 means nothing at or above `--fail-on`, 1 means findings, 2 means a u
 
 ## Example
 
-From the repository root, check the sample Laravel migration for PostgreSQL 15.
+With the sample migration copied into your project at the path below, run the same check.
 
 ```sh
-python3 -I skills/ddlgate/scripts/ddlgate.py check examples/unsafe/2026_01_02_000001_raw_index.php --pg-version 15
+python3 -I /opt/skills/ddlgate/scripts/ddlgate.py check examples/unsafe/2026_01_02_000001_raw_index.php --pg-version 15
 ```
 
 Recorded output excerpt.

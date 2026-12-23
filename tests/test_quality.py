@@ -280,7 +280,7 @@ class RepositoryHygiene(unittest.TestCase):
 
 
 class ClaimsMatchTheCode(unittest.TestCase):
-    """product.json `facts` is the one ledger of numbers used in marketing text; tests prove each is true."""
+    """Check the figures in product.json against the implementation."""
 
     def test_facts_are_declared(self):
         self.assertIn("facts", SRC["product"])
@@ -300,7 +300,7 @@ class ClaimsMatchTheCode(unittest.TestCase):
 
 
 class StoryVisualsAndSearch(unittest.TestCase):
-    """Marketing visuals and discovery files: well-formed, safe, and made only of ledger numbers."""
+    """Check SVG safety, documented figures and repository metadata."""
 
     SVGS = ("docs/story.svg", "docs/story.ar.svg", "docs/hero-animated.svg")
 
@@ -374,7 +374,7 @@ if __name__ == "__main__":
 
 
 class BrandIdentityIsIndependent(unittest.TestCase):
-    """Each product stands alone: a problem with one product must never reach another through its name or text."""
+    """Check the product name and accent in metadata and generated files."""
 
     FAMILY = re.compile(r"omni\s*-?mesh", re.I)
 

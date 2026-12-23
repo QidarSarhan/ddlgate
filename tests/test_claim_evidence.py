@@ -1,5 +1,6 @@
-"""Guard review claims against local sources; these checks do not certify past runs."""
+"""Check the documented version advice and CI targets against local sources."""
 import json
+import re
 from pathlib import Path
 from types import SimpleNamespace
 import sys
@@ -29,15 +30,19 @@ class ClaimEvidence(unittest.TestCase):
         self.assertIn("no ->online()", ddlgate.online_hint(SimpleNamespace(laravel=(12, 22))))
         self.assertIn("Add ->online()", ddlgate.online_hint(SimpleNamespace(laravel=(12, 23))))
 
-    def test_python_versions_are_attributed_historical_evidence(self):
-        claim = next(s for s in self.product["limits"] if "historical evidence" in s)
+    def test_python_versions_match_ci_targets(self):
+        claim = next(s for s in self.product["limits"] if "CI targets" in s)
         rel = "skills/ddlgate/references/limits.md"
         self.assertIn(rel, claim)
         source = (ROOT / rel).read_text(encoding="utf-8")
-        for text in ("3.11, 3.12 and 3.13", "Python 3.8, Windows and macOS"):
+        for text in ("Python 3.8, 3.10 and 3.13 on Ubuntu and Windows", "3.10 and 3.13 on macOS"):
             self.assertIn(text, claim)
             self.assertIn(text, source)
-        self.assertIn("not a fresh verification", claim)
+        workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        self.assertIn('python: ["3.8", "3.10", "3.13"]', workflow)
+        self.assertIn("os: [ubuntu-latest, windows-latest]", workflow)
+        for version in ("3.10", "3.13"):
+            self.assertRegex(workflow, r'macos-latest\s+python: "' + re.escape(version) + '"')
         self.assertIn("check discovery in your client", claim)
         self.assertIn("request the README demo", source)
 

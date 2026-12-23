@@ -19,7 +19,7 @@ All notable changes are listed here. Versions follow Semantic Versioning.
 ## [0.1.1] - 2026-12-06
 
 - Added visible Website, Arabic site and skills.sh links under the tagline in both READMEs; the sites link back to GitHub and show the skills CLI install command.
-- Updated CI actions to actions/checkout v7 and actions/setup-python v7 (supersedes the Dependabot PRs, which could not edit the generated workflows).
+- Updated CI actions to actions/checkout v7 and actions/setup-python v7.
 
 ## [0.1.0] - initial tag
 

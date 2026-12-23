@@ -14,17 +14,17 @@
 
 ![DDLGate animated overview](docs/hero-animated.svg)
 
-## Problem, gap, solution, value
+## Check migrations before deployment
 
-![Problem, gap, solution, value: DDLGate](docs/story.svg)
+![Check migrations before deployment: DDLGate](docs/story.svg)
 
 **The problem.** A migration that passes on your laptop can freeze a busy production table, and every request queues behind one blocked statement.
 
-**The gap.** Laravel makes schema changes easy to write. The lock each change takes is invisible until the deploy goes wrong.
+**Context.** Laravel makes schema changes easy to write. The lock each change takes is invisible until the deploy goes wrong.
 
-**The solution.** ddlgate gives your agent 1 standard-library script with 15 rules covering locks, compatibility, data risks and waiver hygiene, each with a suggested fix.
+**How it works.** ddlgate gives your agent 1 standard-library script with 15 rules covering locks, compatibility, data risks and waiver hygiene, each with a suggested fix.
 
-**The value:**
+**Results:**
 
 - **Risk found before deploy.** Index builds, NOT NULL adds and table rewrites are flagged in supported text forms during review.
 - **Advice fits your versions.** Version advice is limited to Laravel index syntax, older PostgreSQL defaults and proving CHECK constraints; check output does not suggest the newer NOT NULL ... NOT VALID alternative; the rule's `explain` text mentions it.
@@ -65,7 +65,7 @@ The bundled safe examples pass (see `examples/safe/`). Nullable columns and cons
 ## Limits
 
 - Laravel index advice uses 12.23 as the ->online() threshold; --laravel-version 12.23 is a supported override. Sources: skills/ddlgate/scripts/ddlgate.py (online_hint), tests/test_ddlgate.py (Indexes.test_laravel_version_changes_advice), skills/ddlgate/references/patterns.md. Version advice covers Laravel indexes, pre-PG11 defaults and PG12+ proving CHECK constraints; PG18 does not change the NOT NULL suggestion in check output; `explain LS-07` mentions the PG18 option. PostgreSQL defaults to 15.
-- Existing historical evidence in skills/ddlgate/references/limits.md records tests on Python 3.11, 3.12 and 3.13; this is not a fresh verification. The CI matrix includes Python 3.8, Windows and macOS. Use the vendor guide to check discovery in your client.
+- CI targets Python 3.8, 3.10 and 3.13 on Ubuntu and Windows, and 3.10 and 3.13 on macOS. See skills/ddlgate/references/limits.md for coverage. Use the vendor guide to check discovery in your client.
 - Heuristics can silently skip dynamic tables, loops, named Schema arguments, macros, callback arrays, and SQL in variables, external files or concatenated strings.
 - It cannot know how big or busy a table is. Use small_tables in the config to skip size-dependent rules. A clean run is not proof of zero downtime; rehearse on production-sized data. No migrations are executed and actual locks are not measured.
 - A foreign key on a new table is not checked, although it takes a brief lock on the referenced table.
@@ -98,7 +98,7 @@ Expect the findings shown above and this summary.
 
 `ddlgate: 1 file(s) scanned, 3 error(s), 1 warning(s)`
 
-## Launch information
+## Package details
 
 ### Identifiers
 
@@ -156,6 +156,6 @@ python3 -I "$DDLGATE_DIR/skills/ddlgate/scripts/ddlgate.py" check database/migra
 
 Use `small_tables` for tiny tables and `ignore` to switch a rule off for the whole project. Each migration, config and Composer metadata file is capped at 4 MiB. Oversized inputs and links that resolve outside their input directory produce an input error (exit code 2).
 
-## Where it is going
+## Supported migrations
 
-The rules and the engine are built so other stacks can get their own rule packs later (Django, Rails, Prisma, Knex). Version one stays focused on Laravel and PostgreSQL so it can be right before it is wide.
+DDLGate checks Laravel migrations and plain PostgreSQL migration files. It has no framework-specific rules for Django, Rails, Prisma or Knex.

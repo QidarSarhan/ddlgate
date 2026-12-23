@@ -365,7 +365,7 @@ NT = "public $withinTransaction = false;"
 
 
 class ReviewFixes(unittest.TestCase):
-    """Reproductions from the independent Codex review (2026-11-14); each one failed before the fix."""
+    """Regression cases for migration parsing, configuration and lock warnings."""
 
     def test_typed_closure_is_scanned(self):
         self.assertIn("LS-01", scan(php("Schema::table('orders', function (Blueprint $t): void {\n$t->index('c');\n});")))
@@ -470,7 +470,7 @@ class ReviewFixes(unittest.TestCase):
 
 
 class SecondReview(unittest.TestCase):
-    """Reproductions from the independent Antigravity review (2026-11-14), after checking each against the code."""
+    """Regression cases for conditional migrations and SQL statements."""
 
     def test_guarded_statements_are_scanned(self):
         src = php(table("if (!Schema::hasColumn('orders', 'role')) {\n$table->string('role');\n} else {\n$table->index('x');\n}"))

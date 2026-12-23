@@ -1,4 +1,4 @@
-"""Regression coverage for DDLGate README review fixes."""
+"""Check the generated DDLGate README in both languages."""
 import os
 import re
 import sys
@@ -81,7 +81,7 @@ class ReadmeReviewTest(unittest.TestCase):
     def test_launch_and_security_doc_scope(self):
         generated = build.generated(self.src)
         for path, expected in (
-            ("docs/launch-kit.md", "Promotional copy for `QidarSarhan/ddlgate`"),
+            ("docs/launch-kit.md", "Public repository: `QidarSarhan/ddlgate`"),
             ("SECURITY.md", "known source patterns such as disallowed imports"),
         ):
             self.assertIn(expected, generated[path].decode("utf-8"))

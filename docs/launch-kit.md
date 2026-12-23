@@ -1,20 +1,20 @@
-# Launch kit (generated)
+# Example posts
 
-Promotional copy for `QidarSarhan/ddlgate`. Every number below comes from `product.json`.
+Public repository: `QidarSarhan/ddlgate`
 
-## One-line tagline
+## Short description
 
 Lock-risk linter for Laravel and PostgreSQL migrations
 
-## Show HN or forum title (under 80 characters)
+## Forum title
 
 Show HN: DDLGate - Lock-risk linter for Laravel and PostgreSQL migrations
 
-## X / short post (under 280 characters)
+## Short post
 
 DDLGate: Lock-risk linter for Laravel and PostgreSQL migrations Open source, Apache-2.0. github.com/QidarSarhan/ddlgate
 
-## LinkedIn post (English)
+## English overview
 
 A migration that passes on your laptop can freeze a busy production table, and every request queues behind one blocked statement.
 
@@ -26,7 +26,7 @@ Facts: 1 standard-library script; 15 rules; 0 runtime dependencies. Apache-2.0, 
 
 github.com/QidarSarhan/ddlgate
 
-## منشور بالعربية
+## نبذة بالعربية
 
 قد ينجح ترحيل (migration) على جهازك ثم يجمّد جدولًا كثير الاستخدام في بيئة الإنتاج، فتنتظر كل الطلبات انتهاء أمر واحد معلّق.
 
@@ -38,14 +38,12 @@ github.com/QidarSarhan/ddlgate
 
 github.com/QidarSarhan/ddlgate
 
-## Talking points
+## What you can check
 
 - **Risk found before deploy**: Index builds, NOT NULL adds and table rewrites are flagged in supported text forms during review.
 - **Advice fits your versions**: Version advice is limited to Laravel index syntax, older PostgreSQL defaults and proving CHECK constraints; check output does not suggest the newer NOT NULL ... NOT VALID alternative; the rule's `explain` text mentions it.
 - **Understand remaining warnings**: Nullable columns and constant defaults on modern PostgreSQL avoid column-add errors, but a warning can remain without lock_timeout. Waivers need a reason.
 
-## Rules for posting
+## Examples and limits
 
-- Show real output from the scripts, never invented screenshots.
-- Say what it does not do. The limits section of the README is part of the pitch.
-- No comparison claims against other projects unless you ran the comparison and can show it.
+[English](../README.md) · [العربية](../README.ar.md) · [Skill instructions](../skills/ddlgate/SKILL.md)

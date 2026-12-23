@@ -42,7 +42,7 @@ ddlgate: 1 file(s) scanned, 3 error(s), 1 warning(s)
 ## الحدود
 
 - تبدأ توصية استخدام `->online()` لفهارس Laravel من الإصدار `12.23`، ويمكن تحديد إصدار Laravel صراحةً باستخدام `--laravel-version 12.23`. تشمل النصيحة المرتبطة بالإصدار فهارس Laravel والقيم الافتراضية قبل PostgreSQL 11 وقيود CHECK المثبتة من PostgreSQL 12. لا يغيّر PostgreSQL 18 توصية NOT NULL في مخرجات `check`؛ ويذكر `explain LS-07` خيار PG18. الإصدار الافتراضي المستهدف هو PostgreSQL 15. تستند التوصية إلى [`online_hint`](skills/ddlgate/scripts/ddlgate.py) واختبار [`Indexes.test_laravel_version_changes_advice`](tests/test_ddlgate.py) و[مرجع الأنماط](skills/ddlgate/references/patterns.md).
-- يوثّق مرجع الحدود اختبارات سابقة على Python 3.11 و3.12 و3.13. راجع جدول التحقق للتغطية الحالية في CI.
+- تستهدف اختبارات CI إصدارات Python 3.8 و3.10 و3.13 على Ubuntu وWindows، والإصدارين 3.10 و3.13 على macOS. اتبع دليل التثبيت للتحقق من ظهور المهارة في أداتك.
 - قد يفوّت الفحص الاستدلالي بصمت الجداول الديناميكية والحلقات ووسائط Schema المسماة وmacros ومصفوفات دوال رد النداء (callback)، وSQL المخزّن في متغيرات أو ملفات خارجية أو سلاسل نصية موصولة.
 - لا يستطيع معرفة حجم الجدول أو كثافة استخدامه. استخدم `small_tables` في الإعدادات لتجاوز القواعد المعتمدة على الحجم.
 - خلوّ نتائج الفحص من الملاحظات لا يثبت انعدام توقف الخدمة. تدرّب على بيانات بحجم بيانات الإنتاج. لا تُنفَّذ الترحيلات ولا تُقاس الأقفال الفعلية.
@@ -76,7 +76,7 @@ python3 -I skills/ddlgate/scripts/ddlgate.py check examples/unsafe/2026_01_02_00
 
 `ddlgate: 1 file(s) scanned, 3 error(s), 1 warning(s)`
 
-## معلومات الإطلاق
+## معلومات الحزمة
 
 ### المعرّفات
 
@@ -88,7 +88,7 @@ python3 -I skills/ddlgate/scripts/ddlgate.py check examples/unsafe/2026_01_02_00
 
 المصادر هي [حالة أدوات المورّدين](vendors/README.md) و[سجل التغييرات](CHANGELOG.md) و[الحدود](skills/ddlgate/references/limits.md).
 
-## مقارنة صادقة
+## مقارنة الأدوات
 
 تصف وثائق الحزم حارسًا وقت التشغيل مثل `parsaaftabi/laravel-strong-migrations` وفاحصًا ساكنًا هو `rginfotech/laravel-safe-schema`. تضيف `tpetry/laravel-postgresql-enhanced` ميزات مخطط PostgreSQL وليست موثقة كحارس للترحيلات. تفحص Squawk ملفات SQL الخام، وتوفّر Atlas أيضًا إمكانات من نوع Agent Skill. يقرأ DDLGate نص الترحيل بلا Composer ولا PHP ولا قاعدة بيانات، ويقترح نصيحة فهارس Laravel بحسب الإصدار. استخدمه بجانب غيره لا بدلًا منه. هذه مقارنة مستندة إلى الوثائق فقط. راجع README الحالي لكل مشروع.
 
@@ -110,6 +110,6 @@ python3 -I "$DDLGATE_DIR/skills/ddlgate/scripts/ddlgate.py" check database/migra
 
 استخدم `small_tables` للجداول الصغيرة و`ignore` لإيقاف قاعدة على مستوى المشروع. الحد الأقصى لكل ملف ترحيل أو إعداد أو بيانات Composer الوصفية هو 4 ميبيبايت. يؤدي تجاوز الحد أو وجود رابط يشير إلى خارج مجلد الإدخال إلى خطأ إدخال (رمز الخروج 2).
 
-## إلى أين
+## الترحيلات المدعومة
 
-المحرك مبني ليقبل حزم قواعد لبيئات أخرى لاحقًا (Django وRails وPrisma وKnex). الإصدار الأول يبقى مركّزًا على Laravel وPostgreSQL ليكون صحيحًا قبل أن يكون واسعًا.
+يفحص DDLGate ترحيلات Laravel وملفات ترحيل PostgreSQL المكتوبة بلغة SQL. ولا يتضمن قواعد خاصة بأطر Django أو Rails أو Prisma أو Knex.
