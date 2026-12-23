@@ -14,8 +14,8 @@
 <meta property="og:description" content="DDLGate reviews migration files before deployment and flags statements that may block writes or take strong locks. One script, 15 rules, no dependencies.">
 <meta property="og:url" content="https://qidarsarhan.github.io/ddlgate/">
 <meta property="og:image" content="https://qidarsarhan.github.io/ddlgate/og.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="640">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="DDLGate | Laravel + PostgreSQL">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"DDLGate","description":"DDLGate reviews migration files before deployment and flags statements that may block writes or take strong locks. One script, 15 rules, no dependencies.","programmingLanguage":"Python","inLanguage":"en","url":"https://qidarsarhan.github.io/ddlgate/","codeRepository":"https://github.com/\u003cowner>/ddlgate"}</script>
 <style>
@@ -440,7 +440,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
   <div class="stats"><div><b>15</b>rules</div><div><b>1</b>script</div><div><b>0</b>dependencies</div></div>
  </div>
  <div class="term">
-  <div class="term-bar"><i></i><i></i><i></i><span style="margin-inline-start:10px">Historical capture under the former name (bundled unsafe example)</span></div>
+  <div class="term-bar"><i></i><i></i><i></i><span style="margin-inline-start:10px">Recorded output for the bundled unsafe example</span></div>
   <pre><span class="ln l2 catch"><span class="err">ERROR LS-02</span> <span class="path">examples/unsafe/2026_01_02_000001_raw_index.php:9 [orders]</span>
   CREATE INDEX CONCURRENTLY inside the migration transaction fails.
 <span class="fix">  Fix: Set public $withinTransaction = false; on the migration class.</span>
@@ -474,15 +474,14 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
 <section id="install">
  <h2>Install</h2>
  <p>Install with skills CLI</p><pre dir="ltr"><code>npx skills add QidarSarhan/ddlgate</code></pre>
- <p class="sub">Follow the documented steps for your tool. Registry commands require a published repository. For Antigravity, copy the skill to .agents/skills/ddlgate/ or ~/.gemini/config/skills/ddlgate/.</p>
+ <p class="sub">Follow the documented steps for your tool. Use QidarSarhan/ddlgate for GitHub installs. For Antigravity, copy the skill to .agents/skills/ddlgate/ or ~/.gemini/config/skills/ddlgate/.</p>
  <div class="tabs" role="tablist" aria-label="Install steps by agent">
   <button type="button" role="tab" id="tab-t1" aria-controls="t1" data-t="t1" aria-selected="true" tabindex="0">Claude Code</button><button type="button" role="tab" id="tab-t2" aria-controls="t2" data-t="t2" aria-selected="false" tabindex="-1">Codex</button><button type="button" role="tab" id="tab-t3" aria-controls="t3" data-t="t3" aria-selected="false" tabindex="-1">Gemini CLI</button><button type="button" role="tab" id="tab-t4" aria-controls="t4" data-t="t4" aria-selected="false" tabindex="-1">OpenCode</button><button type="button" role="tab" id="tab-t5" aria-controls="t5" data-t="t5" aria-selected="false" tabindex="-1">Copilot</button><button type="button" role="tab" id="tab-t6" aria-controls="t6" data-t="t6" aria-selected="false" tabindex="-1">Cursor</button>
  </div>
  <div class="pane" role="tabpanel" id="t1" aria-labelledby="tab-t1" tabindex="0"><pre>/plugin marketplace add QidarSarhan/ddlgate
 /plugin install ddlgate@ddlgate</pre></div>
  <div class="pane" role="tabpanel" id="t2" aria-labelledby="tab-t2" tabindex="0" hidden><pre>Copy the skill folder to .agents/skills/ddlgate/ or ~/.agents/skills/ddlgate/. You can also extract ddlgate-skill.zip into .agents/skills/ or ~/.agents/skills/.</pre></div>
- <div class="pane" role="tabpanel" id="t3" aria-labelledby="tab-t3" tabindex="0" hidden><pre>Install the local extension or copy extension/skills/ddlgate to .gemini/skills/ddlgate/ or ~/.gemini/skills/ddlgate/.
-gemini extensions install https://github.com/QidarSarhan/ddlgate</pre></div>
+ <div class="pane" role="tabpanel" id="t3" aria-labelledby="tab-t3" tabindex="0" hidden><p>From the repository root, install the local extension in <code>vendors/gemini-cli/extension/</code> or copy <code>vendors/gemini-cli/extension/skills/ddlgate</code> from the repository to <code>.gemini/skills/ddlgate/</code> or <code>~/.gemini/skills/ddlgate/</code>. To install the extension from GitHub, run the following command.</p><pre>gemini extensions install https://github.com/QidarSarhan/ddlgate</pre></div>
  <div class="pane" role="tabpanel" id="t4" aria-labelledby="tab-t4" tabindex="0" hidden><pre>Copy the skill folder to .opencode/skills/ddlgate/. You can also extract ddlgate-skill.zip into .opencode/skills/.</pre></div>
  <div class="pane" role="tabpanel" id="t5" aria-labelledby="tab-t5" tabindex="0" hidden><pre>Copy the skill folder to .github/skills/ddlgate/ or ~/.copilot/skills/ddlgate/. You can also extract ddlgate-skill.zip into .github/skills/ or ~/.copilot/skills/.</pre></div>
  <div class="pane" role="tabpanel" id="t6" aria-labelledby="tab-t6" tabindex="0" hidden><pre>Copy the skill folder to .cursor/skills/ddlgate/.</pre></div>

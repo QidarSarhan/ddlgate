@@ -15,8 +15,8 @@
 <meta property="og:locale" content="ar_AR">
 <meta property="og:url" content="https://qidarsarhan.github.io/ddlgate/ar/">
 <meta property="og:image" content="https://qidarsarhan.github.io/ddlgate/og.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="DDLGate | Laravel + PostgreSQL">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2076%2084%22%20role%3D%22img%22%20aria-labelledby%3D%22title%22%3E%3Ctitle%20id%3D%22title%22%3EDDLGate%3C%2Ftitle%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd27a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f5a524%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M38%203%2069%2015v26c0%2021-13%2034-31%2040C20%2075%207%2062%207%2041V15Z%22%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cg%20stroke%3D%22%23f5a524%22%20stroke-width%3D%222%22%20opacity%3D%22.75%22%3E%3Cpath%20d%3D%22M38%203%2069%2015M38%203%207%2015M7%2015v26M69%2015v26M7%2041c0%2021%2013%2034%2031%2040M69%2041C69%2062%2056%2075%2038%2081%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffd27a%22%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%223%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%2269%22%20cy%3D%2215%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2215%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2241%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%2269%22%20cy%3D%2241%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2281%22%20r%3D%223.4%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M38%2028a9%209%200%200%201%209%209v4H29v-4a9%209%200%200%201%209-9Zm0%204.5a4.5%204.5%200%200%200-4.5%204.5v4h9v-4A4.5%204.5%200%200%200%2038%2032.5Z%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%2241%22%20width%3D%2224%22%20height%3D%2219%22%20rx%3D%224%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2249%22%20r%3D%223%22%20fill%3D%22%23080c18%22%2F%3E%3Crect%20x%3D%2236.6%22%20y%3D%2249%22%20width%3D%222.8%22%20height%3D%226.5%22%20rx%3D%221.4%22%20fill%3D%22%23080c18%22%2F%3E%3C%2Fsvg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"DDLGate","description":"يفحص DDLGate ملفات الترحيل بحثًا عن أوامر قد تعطل الكتابة أو تفرض أقفالًا قوية، ويقترح بدائل أكثر أمانًا.","programmingLanguage":"Python","inLanguage":"ar","url":"https://qidarsarhan.github.io/ddlgate/ar/","codeRepository":"https://github.com/\u003cowner>/ddlgate"}</script>
@@ -437,7 +437,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
   <div class="stats"><div><b>15</b>قاعدة</div><div><b>1</b>برنامج نصي</div><div><b>0</b>تبعيات إضافية</div></div>
  </div>
  <div class="term" dir="ltr" lang="en">
-  <div class="term-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span style="margin-inline-start:10px">Historical capture (former name): تسجيل تاريخي بالاسم السابق للمثال غير الآمن المرفق</span></div>
+  <div class="term-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span style="margin-inline-start:10px">نتيجة فحص المثال غير الآمن المرفق</span></div>
   <pre><span class="ln l2 catch"><span class="err">ERROR LS-02</span> <span class="path">examples/unsafe/2026_01_02_000001_raw_index.php:9 [orders]</span>
   CREATE INDEX CONCURRENTLY inside the migration transaction fails.
 <span class="fix">  Fix: Set public $withinTransaction = false; on the migration class.</span>
@@ -471,7 +471,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
 <section id="install">
  <h2>التثبيت</h2>
  <p>التثبيت باستخدام skills CLI</p><pre dir="ltr"><code>npx skills add QidarSarhan/ddlgate</code></pre>
- <p class="sub">ترد التفاصيل في ملف <bdi lang="en">README</bdi>. تتطلب أوامر التثبيت من السجل نشر المستودع.</p>
+ <p class="sub">ترد التفاصيل في ملف <bdi lang="en">README</bdi>. للتثبيت من GitHub، استخدم المستودع QidarSarhan/ddlgate.</p>
  <div class="tabs" role="tablist" aria-label="خطوات التثبيت حسب الوكيل">
   <button type="button" role="tab" id="tab-t1" aria-controls="t1" data-t="t1" aria-selected="true" tabindex="0" dir="ltr" lang="en">Claude Code</button>
   <button type="button" role="tab" id="tab-t2" aria-controls="t2" data-t="t2" aria-selected="false" tabindex="-1" dir="ltr" lang="en">Codex</button>
@@ -486,7 +486,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
  <div class="pane" role="tabpanel" id="t2" aria-labelledby="tab-t2" tabindex="0" hidden><p>فكّ ضغط الحزمة في أحد مساري المهارات التاليين.</p><pre dir="ltr" lang="en"><code>ddlgate-skill.zip
 .agents/skills/
 ~/.agents/skills/</code></pre></div>
- <div class="pane" role="tabpanel" id="t3" aria-labelledby="tab-t3" tabindex="0" hidden><pre dir="ltr" lang="en"><code>gemini extensions install https://github.com/QidarSarhan/ddlgate</code></pre></div>
+ <div class="pane" role="tabpanel" id="t3" aria-labelledby="tab-t3" tabindex="0" hidden><p>من المجلد الرئيسي للمستودع، ثبّت الإضافة المحلية من <bdi dir="ltr">vendors/gemini-cli/extension/</bdi> أو انسخ مجلد <bdi dir="ltr">vendors/gemini-cli/extension/skills/ddlgate</bdi> إلى <bdi dir="ltr">.gemini/skills/ddlgate/</bdi> أو <bdi dir="ltr">~/.gemini/skills/ddlgate/</bdi>. ولتثبيت الإضافة من <bdi>GitHub</bdi>، شغّل الأمر التالي.</p><pre dir="ltr" lang="en"><code>gemini extensions install https://github.com/QidarSarhan/ddlgate</code></pre></div>
  <div class="pane" role="tabpanel" id="t4" aria-labelledby="tab-t4" tabindex="0" hidden><p>فكّ ضغط الحزمة في مجلد المهارات.</p><pre dir="ltr" lang="en"><code>ddlgate-skill.zip
 .opencode/skills/</code></pre></div>
  <div class="pane" role="tabpanel" id="t5" aria-labelledby="tab-t5" tabindex="0" hidden><p>فكّ ضغط الحزمة في أحد مساري المهارات التاليين.</p><pre dir="ltr" lang="en"><code>ddlgate-skill.zip
@@ -505,9 +505,9 @@ sel(bs[0])})()</script>
 <section id="evidence">
  <h2>أدلة الفحص</h2>
  <div class="grid3">
-  <div class="card"><h3>مثال على المخرجات</h3><p>تعرض الطرفية أعلاه تسجيلًا تاريخيًا لمخرجات فحص المثال غير الآمن المرفق.</p></div>
+  <div class="card"><h3>مثال على المخرجات</h3><p>تعرض الطرفية أعلاه المخرجات المسجّلة لفحص المثال غير الآمن المرفق.</p></div>
   <div class="card"><h3>الاختبارات</h3><p>يتضمن المشروع اختبارات وحدات تتحقق من القواعد وتعمل باستخدام مكتبة <bdi lang="en">Python</bdi> القياسية.</p></div>
-  <div class="card"><h3>درجات التوثيق</h3><p>توضح مراجع القواعد درجة توثيق سلوك الأقفال في <bdi lang="en">PostgreSQL</bdi> باستخدام الوسوم <bdi class="evidence-labels" dir="ltr" lang="en">DOCUMENTED / PARTIAL / UNVERIFIED</bdi>.</p></div>
+  <div class="card"><h3>مرجع الأقفال</h3><p>يوضّح مرجع <bdi lang="en">PostgreSQL</bdi> أنواع الأقفال والعمليات التي قد تعطلها، ويبيّن أثر إصدار قاعدة البيانات في سلوك أوامر مثل <bdi class="evidence-labels" dir="ltr" lang="en">SET NOT NULL</bdi>.</p></div>
  </div>
 </section>
 <section id="limits">
@@ -622,7 +622,7 @@ sel(bs[0])})()</script>
 <nav aria-label="استكشف"><p class="mk-f-h">استكشف</p><ul><li><a href="../play/index.html">العب</a></li><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="#">العودة إلى الأعلى</a></li></ul></nav>
 <nav aria-label="قانوني"><p class="mk-f-h">قانوني</p><ul><li>الرخصة: Apache-2.0</li><li><a href="https://github.com/QidarSarhan/ddlgate/blob/main/LICENSE" rel="noopener">اقرأ الرخصة</a></li><li>لا توجد سكربتات تتبع في هذا الموقع.</li></ul></nav>
 </div>
-<p class="mk-f-note">وسوم الأدلة المعتمدة هي <bdi dir="ltr" lang="en">DOCUMENTED / PARTIAL / UNVERIFIED</bdi>.</p><div class="mk-f-bar"><span>© 2026 Qidar Sarhan</span><span>إصدار مبكر (0.x)</span></div>
+<p class="mk-f-note">راجع تفاصيل الأقفال في <bdi dir="ltr" lang="en">postgres-locks.md</bdi>.</p><div class="mk-f-bar"><span>© 2026 Qidar Sarhan</span><span>إصدار مبكر (0.x)</span></div>
 </footer>
 </div>
 <script data-play>
